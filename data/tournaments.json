@@ -1,27 +1,13 @@
 {
- "updated": "2026-11-09T13:34:46.855270Z",
+ "updated": "2026-11-16T13:19:19.411622Z",
  "logos": {
   "ullrich kicker": "data/logos/ullrich-kicker.png",
-  "leonhart": "data/logos/leonhart.png",
   "tornado": "data/logos/tornado.png",
+  "leonhart": "data/logos/leonhart.png",
   "bonzini": "data/logos/bonzini.png",
   "other": "data/logos/other.png"
  },
  "tournaments": [
-  {
-   "name": "Americas Cup 2026",
-   "addr": "Boulevard Kukulcan Km 13.5, 77500, Cancún, Quintana Roo, Mexico",
-   "date": "29 Oct - 1 Nov",
-   "url": "https://app.tablesoccer.org/p/7NPEPZ",
-   "table": "",
-   "category": "Americas Cup",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 21.098288,
-   "lon": -86.76689990000001,
-   "approx": false
-  },
   {
    "name": "P4P Ullrich Championship 2026 - ITSF 500",
    "addr": "91555 Feuchtwangen, Germania, 91555, Feuchtwangen, Bavaria, Germany",
@@ -34,20 +20,6 @@
    ],
    "lat": 49.1727504,
    "lon": 10.2531552,
-   "approx": false
-  },
-  {
-   "name": "CROATIA OPEN 2026",
-   "addr": "Kelekova ulica 4, 10360, Sesvete, Grad Zagreb, Croatia",
-   "date": "6 - 7 Nov",
-   "url": "https://app.tablesoccer.org/p/Z4NQ26",
-   "table": "Leonhart",
-   "category": "ITSF 500",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 45.8221114,
-   "lon": 16.1044112,
    "approx": false
   },
   {
@@ -65,17 +37,17 @@
    "approx": false
   },
   {
-   "name": "Alkhaleej",
-   "addr": "32453, Saihat, Eastern Province, Saudi Arabia",
-   "date": "13 - 14 Nov",
-   "url": "https://app.tablesoccer.org/p/6REAM7",
+   "name": "FUS TORNADO MASTERS 2026 (ITSF 500)",
+   "addr": "Bajkalská 2j, 831 04, Bratislavský kraj, Slovakia",
+   "date": "13 - 15 Nov",
+   "url": "https://app.tablesoccer.org/p/Z8RV46",
    "table": "Tornado",
    "category": "ITSF 500",
    "sources": [
     "ITSF"
    ],
-   "lat": 26.4889047,
-   "lon": 50.0282166,
+   "lat": 48.1633137,
+   "lon": 17.138418,
    "approx": false
   },
   {
@@ -93,31 +65,17 @@
    "approx": false
   },
   {
-   "name": "FUS TORNADO MASTERS 2026 (ITSF 500)",
-   "addr": "Bajkalská 2j, 831 04, Bratislavský kraj, Slovakia",
-   "date": "13 - 15 Nov",
-   "url": "https://app.tablesoccer.org/p/Z8RV46",
+   "name": "Alkhaleej",
+   "addr": "32453, Saihat, Eastern Province, Saudi Arabia",
+   "date": "13 - 14 Nov",
+   "url": "https://app.tablesoccer.org/p/6REAM7",
    "table": "Tornado",
    "category": "ITSF 500",
    "sources": [
     "ITSF"
    ],
-   "lat": 48.1633137,
-   "lon": 17.138418,
-   "approx": false
-  },
-  {
-   "name": "31e Open National de Montreuil-sur-Mer (ITSF 500)",
-   "addr": "Rue De Montreuil, 62170, Écuires, Écuires, France",
-   "date": "14 - 15 Nov",
-   "url": "https://app.tablesoccer.org/p/ZB8Y36",
-   "table": "Bonzini",
-   "category": "ITSF 500",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 50.453451,
-   "lon": 1.761175,
+   "lat": 26.4889047,
+   "lon": 50.0282166,
    "approx": false
   },
   {
@@ -191,6 +149,20 @@
    "approx": false
   },
   {
+   "name": "Nepal Open",
+   "addr": "Swayambhu Circle Road, 44600, Kathmandu, Nepal",
+   "date": "11 - 13 Dec",
+   "url": "https://app.tablesoccer.org/p/7DYWJ7",
+   "table": "Other",
+   "category": "ITSF 250",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 27.7173449,
+   "lon": 85.2854413,
+   "approx": false
+  },
+  {
    "name": "XI Mistrzostwa Krakowa w Futbolu Stołowym 2026",
    "addr": "Osiedle Zielone 9, 31-968, Kraków, Województwo małopolskie, Poland",
    "date": "11 - 13 Dec",
@@ -202,6 +174,20 @@
    ],
    "lat": 50.0799151,
    "lon": 20.0440105,
+   "approx": false
+  },
+  {
+   "name": "PTSF National Cup 26",
+   "addr": "Rua São Domingos 205, 1675-253, Pontinha, Lisboa, Portugal",
+   "date": "19 - 20 Dec",
+   "url": "https://app.tablesoccer.org/p/Z8NRQ7",
+   "table": "Other",
+   "category": "ITSF 250",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 38.7889767,
+   "lon": -9.2223739,
    "approx": false
   },
   {
