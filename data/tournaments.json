@@ -1,10 +1,9 @@
 {
- "updated": "2026-11-16T13:19:19.411622Z",
+ "updated": "2026-11-23T15:40:21.624586Z",
  "logos": {
   "ullrich kicker": "data/logos/ullrich-kicker.png",
-  "tornado": "data/logos/tornado.png",
   "leonhart": "data/logos/leonhart.png",
-  "bonzini": "data/logos/bonzini.png",
+  "tornado": "data/logos/tornado.png",
   "other": "data/logos/other.png"
  },
  "tournaments": [
@@ -34,20 +33,6 @@
    ],
    "lat": 30.6861187,
    "lon": 76.40424039999999,
-   "approx": false
-  },
-  {
-   "name": "FUS TORNADO MASTERS 2026 (ITSF 500)",
-   "addr": "Bajkalská 2j, 831 04, Bratislavský kraj, Slovakia",
-   "date": "13 - 15 Nov",
-   "url": "https://app.tablesoccer.org/p/Z8RV46",
-   "table": "Tornado",
-   "category": "ITSF 500",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 48.1633137,
-   "lon": 17.138418,
    "approx": false
   },
   {
@@ -107,34 +92,6 @@
    "approx": false
   },
   {
-   "name": "2026 JAPAN OPEN",
-   "addr": "169-0073, Shinjuku City, Tokyo, Japan",
-   "date": "20 - 23 Nov",
-   "url": "https://app.tablesoccer.org/p/6P3JGZ",
-   "table": "Tornado",
-   "category": "ITSF 500",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 35.6999497,
-   "lon": 139.699351,
-   "approx": false
-  },
-  {
-   "name": "Aarhus Open",
-   "addr": "N. J. Fjords Gade 2R, 8000, Aarhus, Denmark",
-   "date": "20 - 21 Nov",
-   "url": "https://app.tablesoccer.org/p/ZYKNO7",
-   "table": "Bonzini",
-   "category": "ITSF 250",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 56.144062,
-   "lon": 10.1981182,
-   "approx": false
-  },
-  {
    "name": "NAIROBI OPEN 2026",
    "addr": "Kamunde Road, Nairobi, Nairobi County, Kenya",
    "date": "5 Dec",
@@ -150,7 +107,7 @@
   },
   {
    "name": "Nepal Open",
-   "addr": "Swayambhu Circle Road, 44600, Kathmandu, Nepal",
+   "addr": "Swayambhu Circle Road, 44600, Kathmandu, Bagmati Province, Nepal",
    "date": "11 - 13 Dec",
    "url": "https://app.tablesoccer.org/p/7DYWJ7",
    "table": "Other",
