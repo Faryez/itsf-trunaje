@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-23T15:40:21.624586Z",
+ "updated": "2026-11-30T16:31:14.993172Z",
  "logos": {
   "ullrich kicker": "data/logos/ullrich-kicker.png",
-  "leonhart": "data/logos/leonhart.png",
   "tornado": "data/logos/tornado.png",
+  "leonhart": "data/logos/leonhart.png",
   "other": "data/logos/other.png"
  },
  "tournaments": [
@@ -36,20 +36,6 @@
    "approx": false
   },
   {
-   "name": "2026 Québec Leonhart Open",
-   "addr": "Boulevard Sainte-Anne 2250, G1J 1Y2, Québec, Québec, Canada",
-   "date": "13 - 16 Nov",
-   "url": "https://app.tablesoccer.org/p/ZWL837",
-   "table": "Leonhart",
-   "category": "ITSF 250",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 46.841678,
-   "lon": -71.218309,
-   "approx": false
-  },
-  {
    "name": "Alkhaleej",
    "addr": "32453, Saihat, Eastern Province, Saudi Arabia",
    "date": "13 - 14 Nov",
@@ -75,20 +61,6 @@
    ],
    "lat": 52.365312,
    "lon": 4.9594958,
-   "approx": false
-  },
-  {
-   "name": "Itsf Youth 500 Berlin",
-   "addr": "Siemensstraße 26, 10551, Berlin, Berlin, Germany",
-   "date": "14 - 15 Nov",
-   "url": "https://app.tablesoccer.org/p/ZWL237",
-   "table": "Leonhart",
-   "category": "ITSF 500",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 52.5339014,
-   "lon": 13.3380251,
    "approx": false
   },
   {
