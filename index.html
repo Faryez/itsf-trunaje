@@ -1,326 +1,753 @@
 <!doctype html>
-<html lang="cs"><head><meta charset="utf-8">
+<html lang="cs">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Turnaje stolního fotbalu (ITSF, World Foosball Tour, P4P) na mapě se vzdálenostmi od vašeho místa a žebříček hráčů.">
 <title>Turnaje stolního fotbalu – mapa a vzdálenosti</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a78d6'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23fff'/%3E%3C/svg%3E">
 <style>
-:root{--surface-0:#e9e9e6;--surface-1:#f6f6f4;--surface-2:#fff;--text-primary:#141413;--text-secondary:#52514e;--text-muted:#898781;--border:rgba(11,11,11,.1);--border-strong:rgba(11,11,11,.22);--bg-accent:#e6f1fb;--text-accent:#185fa5;--border-accent:#378add;--fill-accent:#2a78d6;--fill-success:#0ca30c;--fill-warning:#fab219;--fill-danger:#d03b3b;--text-success:#0a7a0a;--text-warning:#8a5a00;--text-danger:#b02a2a;--bg-warning:#fdf1d3}
-@media(prefers-color-scheme:dark){:root{--surface-0:#121211;--surface-1:#1a1a19;--surface-2:#2a2a28;--text-primary:#f0efec;--text-secondary:#c3c2b7;--text-muted:#898781;--border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.24);--bg-accent:#0c447c;--text-accent:#b5d4f4;--border-accent:#378add;--fill-accent:#3987e5;--text-success:#5fd45f;--text-warning:#fab219;--text-danger:#f08080;--bg-warning:#4a3510}}
+:root{--surface-0:#e9e9e6;--surface-1:#f6f6f4;--surface-2:#fff;--text-primary:#141413;--text-secondary:#52514e;--text-muted:#6f6d68;--border:rgba(11,11,11,.1);--border-strong:rgba(11,11,11,.22);--bg-accent:#e6f1fb;--text-accent:#185fa5;--border-accent:#378add;--fill-accent:#2a78d6;--fill-success:#0ca30c;--fill-warning:#fab219;--fill-danger:#d03b3b;--text-success:#0a7a0a;--text-warning:#8a5a00;--text-danger:#b02a2a;--bg-warning:#fdf1d3;--bg-danger:#fbe4e4;--radius:12px}
+@media(prefers-color-scheme:dark){:root{--surface-0:#121211;--surface-1:#1a1a19;--surface-2:#2a2a28;--text-primary:#f0efec;--text-secondary:#c3c2b7;--text-muted:#a09e96;--border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.24);--bg-accent:#0c447c;--text-accent:#b5d4f4;--border-accent:#378add;--fill-accent:#3987e5;--text-success:#5fd45f;--text-warning:#fab219;--text-danger:#f08080;--bg-warning:#4a3510;--bg-danger:#4a1d1d}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--surface-1);color:var(--text-primary);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
 h1{font-size:22px;font-weight:500;margin:0}
-input,select,button{font:inherit;color:var(--text-primary);background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:8px;padding:8px 10px}
-button{cursor:pointer}button:hover{background:var(--surface-1)}
+a{color:var(--text-accent);text-decoration:none}a:hover{text-decoration:underline}
+input,select,button{font:inherit;color:var(--text-primary);background:var(--surface-2);border:.5px solid var(--border-strong);border-radius:8px;padding:8px 10px}
+button{cursor:pointer}button:hover:not(:disabled){background:var(--surface-1)}button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:2px solid var(--border-accent);outline-offset:2px}
+[hidden]{display:none!important}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.meta{font-size:12px;color:var(--text-secondary);margin-top:2px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools form{display:flex;gap:6px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{border-radius:999px;padding:6px 16px}
+.tabs button[aria-selected=true]{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.banner{border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px;line-height:1.45;background:var(--bg-warning);color:var(--text-warning)}
+.banner.err{background:var(--bg-danger);color:var(--text-danger)}
+.banner button{margin-left:8px;padding:2px 10px;font-size:12px}
+.filters{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.fl{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)}
+.fl input[type=checkbox]{width:16px;height:16px;padding:0;accent-color:var(--fill-accent)}
+.linkbtn{border:0;background:none;color:var(--text-accent);padding:4px 6px;font-size:12px}
+.msg{font-size:13px;color:var(--text-danger);margin:-6px 0 10px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;align-items:start}
-.mapbox{border-radius:12px;overflow:hidden;border:0.5px solid var(--border);position:sticky;top:16px}
+.mapbox{border-radius:var(--radius);overflow:hidden;border:.5px solid var(--border);position:sticky;top:16px}
+#mapwrap{position:relative}
+#map{width:100%;min-height:240px;line-height:0}
+.mapnote{font-size:13px;color:var(--text-secondary);padding:12px;line-height:1.5}
+.zoom{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:6px;z-index:4}
+.zb{width:34px;height:34px;padding:0;font-size:18px;line-height:1;border-radius:8px}
 @media(max-width:820px){.grid{grid-template-columns:1fr}.mapbox{order:-1;position:static}input,select{font-size:16px}}
-#pop{position:absolute;display:none;z-index:5;width:250px;max-width:calc(100% - 8px);background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:12px;padding:12px 28px 12px 14px;font-size:13px;line-height:1.45}
+#list{display:flex;flex-direction:column;gap:8px}
+.empty{padding:14px;color:var(--text-secondary)}
+.card{background:var(--surface-2);border:.5px solid var(--border);border-radius:var(--radius);padding:10px 12px;cursor:pointer}
+.card.on{border:2px solid var(--border-accent);padding:8.5px 11.5px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.row.mid{align-items:center;margin-top:8px;min-height:24px;gap:8px}
+.row.mid+.row.mid{margin-top:6px}
+.name{font-size:14px;font-weight:500;line-height:1.35}
+.sub{font-size:12px;color:var(--text-secondary);margin-top:2px}
+.km{text-align:right;white-space:nowrap}.km b{font-size:15px;font-weight:500;display:block}.km small{font-size:11px;color:var(--text-muted)}
+.km.success b{color:var(--text-success)}.km.warning b{color:var(--text-warning)}.km.danger b{color:var(--text-danger)}
+.chips{display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap}
+.chip{font-size:12px;background:var(--bg-accent);color:var(--text-accent);padding:2px 10px;border-radius:999px}
+.chip.past{background:transparent;border:.5px solid var(--border-strong);color:var(--text-muted)}
+.cat{font-size:12px;padding:2px 10px;border-radius:999px}
+.tbl{font-size:12px;border:.5px solid var(--border-strong);padding:2px 10px;border-radius:999px}
+.src{font-size:11px;color:var(--text-muted)}
+.lg{display:inline-flex;align-items:center;background:#fff;border:.5px solid rgba(11,11,11,.14);border-radius:7px;padding:3px 8px;height:28px}
+.lg img{height:20px;max-width:96px;object-fit:contain;display:block}
+.lg span{font-size:12px;color:#222}
+.acts{font-size:12px;color:var(--text-secondary);display:flex;gap:4px 8px;flex-wrap:wrap;justify-content:flex-end}
+.acts button.linkbtn{padding:0}
+.warn{margin-top:8px;background:var(--bg-warning);color:var(--text-warning);border-radius:8px;padding:6px 10px;font-size:12px;line-height:1.4}
+.note{font-size:12px;color:var(--text-muted);margin:12px 0 0}
+#pop{position:absolute;display:none;z-index:5;width:250px;max-width:calc(100% - 8px);background:var(--surface-2);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:12px 28px 12px 14px;font-size:13px;line-height:1.45}
 #pop .x{position:absolute;top:4px;right:4px;border:0;background:none;font-size:20px;line-height:1;padding:4px 8px;color:var(--text-secondary)}
 #pop .t{position:absolute;width:12px;height:12px;background:var(--surface-2);transform:rotate(45deg)}
-#pop .it+.it{border-top:0.5px solid var(--border);margin-top:8px;padding-top:8px}
-#pop a,.gm{color:var(--text-accent);text-decoration:none}
-.zb{width:34px;height:34px;padding:0;font-size:18px;line-height:1;border-radius:8px}
-.warn{margin-top:8px;background:var(--bg-warning);color:var(--text-warning);border-radius:8px;padding:6px 10px;font-size:12px;line-height:1.4}
-.lg{display:inline-flex;align-items:center;background:#fff;border:0.5px solid rgba(11,11,11,.14);border-radius:7px;padding:3px 8px;height:28px}
-.lg img{height:20px;max-width:96px;object-fit:contain;display:block}
-.cat{font-size:12px;padding:2px 10px;border-radius:999px;color:var(--text-primary)}
-.fl{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)}
-.chip{border-radius:999px;padding:5px 14px}
-</style></head><body>
+#pop .it+.it{border-top:.5px solid var(--border);margin-top:8px;padding-top:8px}
+.pl{width:100%;border-collapse:collapse;background:var(--surface-2);border:.5px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.pl th,.pl td{padding:8px 12px;text-align:left;border-bottom:.5px solid var(--border)}
+.pl th{font-size:12px;font-weight:500;color:var(--text-secondary);background:var(--surface-1)}
+.pl td.n,.pl th.n{text-align:right;font-variant-numeric:tabular-nums}
+.pl tr:last-child td{border-bottom:0}.pl .m{color:var(--text-muted)}
+footer{margin-top:20px;font-size:12px;color:var(--text-muted);line-height:1.6}
+footer .ok{color:var(--text-success)}footer .bad{color:var(--text-danger)}
+noscript{display:block;padding:16px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<noscript>Tato stránka potřebuje zapnutý JavaScript.</noscript>
 <div class="wrap">
-<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
- <div>
-  <h1>Turnaje stolního fotbalu</h1>
-  <div style="font-size:12px;color:var(--text-secondary);margin-top:2px"><span id="upd">Načítám…</span> · <span id="cnt">0</span> turnajů</div>
+ <header class="top">
+  <div>
+   <h1>Turnaje stolního fotbalu</h1>
+   <div class="meta"><span id="upd">Načítám…</span> · <span id="cnt">0</span> turnajů</div>
+  </div>
+  <div class="tools">
+   <form id="sf"><input id="start" aria-label="Výchozí bod" style="width:150px" autocomplete="off" placeholder="Výchozí bod"><button type="submit">Nastavit</button></form>
+   <select id="sort" aria-label="Řadit podle"><option value="days">Nejbližší termín</option><option value="km">Nejblíž k vám</option></select>
+   <button id="rf" type="button" aria-label="Obnovit data">↻ Obnovit</button>
+  </div>
+ </header>
+ <div id="banner" class="banner" role="status" hidden></div>
+ <div class="tabs" role="tablist" aria-label="Sekce">
+  <button type="button" role="tab" id="tabT" aria-controls="vT" aria-selected="true">Turnaje</button>
+  <button type="button" role="tab" id="tabP" aria-controls="vP" aria-selected="false">Hráči</button>
  </div>
- <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-  <form id="sf" style="display:flex;gap:6px"><input id="start" aria-label="Výchozí bod" style="width:150px" autocomplete="off"><button type="submit">Nastavit</button></form>
-  <select id="sort" aria-label="Řadit podle"><option value="days">Nejbližší termín</option><option value="km">Nejblíž k vám</option></select>
-  <button id="rf" type="button" aria-label="Obnovit data">↻ Obnovit</button>
- </div>
+
+ <main>
+ <section id="vT" role="tabpanel" aria-labelledby="tabT">
+  <div class="filters">
+   <label class="fl">Vzdálenost: <select id="dsel"></select></label>
+   <label class="fl" id="slabel" hidden>Zdroj: <select id="ssel"></select></label>
+   <label class="fl" id="clabel" hidden>Kategorie: <select id="csel"></select></label>
+   <label class="fl" id="tlabel" hidden>Stůl: <select id="tsel"></select></label>
+   <label class="fl"><input type="checkbox" id="past"> Zobrazit proběhlé</label>
+   <button type="button" class="linkbtn" id="reset" hidden>Zrušit filtry</button>
+  </div>
+  <div id="msg" class="msg" role="alert"></div>
+  <div class="grid">
+   <div id="list" aria-live="polite"></div>
+   <div class="mapbox"><div id="mapwrap">
+    <div id="map"></div>
+    <div class="zoom"><button class="zb" id="zin" type="button" aria-label="Přiblížit">+</button><button class="zb" id="zout" type="button" aria-label="Oddálit">−</button><button class="zb" id="zrs" type="button" aria-label="Původní pohled" style="font-size:11px">Reset</button></div>
+    <div id="pop"></div>
+   </div></div>
+  </div>
+  <p id="note" class="note"></p>
+ </section>
+
+ <section id="vP" role="tabpanel" aria-labelledby="tabP" hidden>
+  <h1>Žebříček hráčů</h1>
+  <div class="meta" style="margin-bottom:14px"><span id="pinfo">Načítám…</span></div>
+  <div class="filters">
+   <label class="fl">Kategorie: <select id="pcat" aria-label="Kategorie žebříčku"></select></label>
+   <input id="pq" type="search" placeholder="Hledat hráče…" aria-label="Hledat hráče" style="width:180px" autocomplete="off">
+   <button id="prf" type="button">↻ Obnovit</button>
+  </div>
+  <div id="pbox"></div>
+  <p class="note">Zdroj: ITSF Rankings (tablesoccer.org/rankings), pravidla Official. „#“ je pořadí v dané zemi, „Svět“ pořadí ve světovém žebříčku.</p>
+ </section>
+ </main>
+
+ <footer id="foot"></footer>
 </div>
-<div id="msg" style="font-size:13px;color:var(--text-danger);min-height:0"></div>
-<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
-<label class="fl">Vzdálenost: <select id="dsel" aria-label="Vzdálenost"></select></label>
-<label id="slabel" class="fl">Zdroj: <select id="ssel" aria-label="Zdroj"></select></label>
-<label id="clabel" class="fl" style="display:none">Kategorie: <select id="csel" aria-label="Kategorie"></select></label>
-<label id="tlabel" class="fl" style="display:none">Stůl: <select id="tsel" aria-label="Stůl"></select></label>
-<label class="fl">Navigace: <select id="nsel" aria-label="Navigace"><option value="google">Google Maps</option><option value="waze">Waze</option></select></label>
-</div>
-<div class="grid">
- <div id="list" style="display:flex;flex-direction:column;gap:8px"></div>
- <div class="mapbox"><div id="mapwrap" style="position:relative"><div id="map" style="width:100%;min-height:240px;line-height:0"></div><div style="position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:6px;z-index:4"><button class="zb" id="zin" aria-label="Přiblížit">+</button><button class="zb" id="zout" aria-label="Oddálit">−</button><button class="zb" id="zrs" aria-label="Původní pohled" style="font-size:11px">Reset</button></div><div id="pop"></div></div></div>
-</div>
-<p id="note" style="font-size:12px;color:var(--text-muted);margin:12px 0 0"></p>
-</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-const LS=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-const SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const R=6371,W=400,H=380;
-const roadC=LS('road')||{};
-let start={name:'Praha',lon:14.43,lat:50.08};
-let LOGOS={},T=[],P=[],max=1000,tbl=null,srcF=null,cat=null,sel=null,world=null,proj=null,sortKey='days',skipped=0,gen=0;
-const hav=(a,b)=>{const r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r;const x=Math.sin(dl/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x));};
-const val=t=>t.road??t.air;
-const CATCOL=[['champions league','#b565e8'],['world series','#f4676a'],['world cup','#d92fc4'],['finals','#b8a060'],['750','#f58a2a'],['500','#f2c230'],['250','#3fcf8e']];
-const catColor=c=>{const n=(c||'').toLowerCase();const m=CATCOL.find(x=>n.includes(x[0]));return m?m[1]:'';};
-const catStyle=c=>{const k=catColor(c);return k?`border:1px solid ${k};background:color-mix(in srgb,${k} 18%,transparent)`:'border:0.5px solid var(--border-strong)';};
-const logoFor=t=>{const n=(t.table||'').trim().toLowerCase();if(!n)return '';for(const k in LOGOS){if(n.includes(k)||k.includes(n))return LOGOS[k];}return '';};
-const tlow=t=>(t.table||'').trim().toLowerCase();
-const vis=t=>val(t)<=max&&(!tbl||tlow(t)===tbl)&&(!srcF||(t.sources||[]).includes(srcF))&&(!cat||(t.category||'')===cat);
-const col=k=>k<300?'success':k<600?'warning':'danger';
-const fmt=n=>Math.round(n).toLocaleString('cs-CZ').replace(/\u00a0/g,' ');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
-function parseD(s){
- if(!s)return null;
- let m,d1,d2,m1,m2;
- if(m=s.match(/(\d{1,2})\s*([A-Za-z]{3})?[a-z]*\s*[-–]\s*(\d{1,2})\s*([A-Za-z]{3})/)){d1=+m[1];d2=+m[3];m2=MON[m[4].toLowerCase()];m1=m[2]?MON[m[2].toLowerCase()]:m2;}
- else if(m=s.match(/(\d{1,2})\s*([A-Za-z]{3})/)){d1=d2=+m[1];m1=m2=MON[m[2].toLowerCase()];}
- else return null;
- if(m1==null||m2==null)return null;
- const t=new Date();t.setHours(0,0,0,0);
- const ym=s.match(/\b(20\d\d)\b/);
- let Y=ym?+ym[1]:t.getFullYear(),a=new Date(Y,m1,d1),b=new Date(Y+(m2<m1?1:0),m2,d2);
- if(!ym&&b<t-14*864e5){a=new Date(Y+1,m1,d1);b=new Date(Y+1+(m2<m1?1:0),m2,d2);}
- return {a,b,t};
-}
-function cd(t){
- const w=parseD(t.date);if(!w)return {n:1e9,txt:''};
- const n=Math.round((w.a-w.t)/864e5);
- if(w.t>=w.a&&w.t<=w.b)return {n:0,txt:'právě probíhá'};
- if(w.t>w.b)return {n:1e8,txt:'již proběhl'};
- return {n,txt:n===0?'dnes':n===1?'zítra':'za '+n+' '+(n<5?'dny':'dní')};
-}
-function cityOf(t){
- if(t.city)return t.city;
- const p=t.addr.split(',').map(x=>x.trim()).filter(Boolean);
- if(t.approx&&p[0]&&p[0].length<40)return p[0];
- for(let i=0;i<p.length-1;i++){
-  if(/^\d[\d\s-]*$/.test(p[i])){if(p[i+1]&&i+1<p.length-1)return p[i+1];continue;}
-  const m=p[i].match(/^\d[\d\s-]*\s+(.+)$/);if(m){if(/^[A-Z]{2}$/.test(m[1])&&p[i+1]&&i+1<p.length-1)return p[i+1];return m[1];}
- }
- return t.name.length>24?t.name.slice(0,23)+'…':t.name;
-}
-function prepare(j){
- LOGOS=j.logos||{};
- const all=j.tournaments||[];
- T=all.filter(t=>t.lat!=null).map(t=>({...t,sources:t.sources||['ITSF'],id:t.lat.toFixed(2)+','+t.lon.toFixed(2)}));
- skipped=all.length-T.length;
- T.forEach(t=>t.cd=cd(t));
- $('upd').textContent='Aktualizováno '+new Date(j.updated).toLocaleDateString('cs-CZ');
- recalc();
-}
-function recalc(){
- T.forEach(t=>{t.air=hav([start.lon,start.lat],[t.lon,t.lat]);t.road=null;});
- const g=++gen;
- render();
- (async()=>{
-  for(const t of T){
-   if(g!==gen)return;
-   const k=[start.lat,start.lon,t.lat,t.lon].map(n=>n.toFixed(3)).join();
-   if(roadC[k]==null){
-    try{
-     const r=await (await fetch(`https://router.project-osrm.org/route/v1/driving/${start.lon},${start.lat};${t.lon},${t.lat}?overview=false`)).json();
-     if(r.routes&&r.routes[0]){roadC[k]=r.routes[0].distance/1000;SV('road',roadC);}
-    }catch(e){}
-    await sleep(120);
-   }
-   if(roadC[k]!=null){t.road=roadC[k];if(g===gen)render();}
-  }
- })();
-}
-function pinsOf(){
- const m=new Map();
- T.forEach(t=>{if(!m.has(t.id))m.set(t.id,{id:t.id,lat:t.lat,lon:t.lon,items:[]});m.get(t.id).items.push(t);});
- return [...m.values()].map(p=>{const vi=p.items.filter(vis);p.vis=vi;p.v=vi.length?Math.min(...vi.map(val)):1e9;p.label=cityOf(p.items[0])+(vi.length>1?' ('+vi.length+')':'');p.approx=vi.some(t=>t.approx);return p;});
-}
-const chips=[['Vše',1e9],['do 600 km',600],['do 1 000 km',1000],['do 2 000 km',2000]];
-const svg=d3.select('#map').append('svg').attr('viewBox','0 0 '+W+' '+H).attr('width','100%').attr('role','img').attr('aria-label','Mapa turnajů se vzdálenostmi od výchozího bodu');
-const gMap=svg.append('g'),gPins=svg.append('g');
-let zt=d3.zoomIdentity,HM=null,H0=null,rings=[];
-svg.style('cursor','grab').style('touch-action','pan-y');
-const zoomB=d3.zoom().scaleExtent([1,12]).extent([[0,0],[W,H]]).translateExtent([[0,0],[W,H]])
- .filter(e=>{if(e.type==='touchstart')return e.touches.length>1||zt.k>1.01;return (!e.ctrlKey||e.type==='wheel')&&!e.button;})
- .on('zoom',e=>{zt=e.transform;gMap.attr('transform',zt);svg.style('touch-action',zt.k>1.01?'none':'pan-y');drawPins();});
-svg.call(zoomB).on('dblclick.zoom',null);
-const resetZoom=()=>{zt=d3.zoomIdentity;svg.call(zoomB.transform,d3.zoomIdentity);};
-function focusPin(id){
- const p=P.find(x=>x.id===id);if(!p)return;
- const q=zt.apply([p.bx,p.by]);
- if(q[0]>24&&q[0]<W-24&&q[1]>24&&q[1]<H-24)return;
- svg.transition().duration(450).call(zoomB.transform,d3.zoomIdentity.translate(W/2-zt.k*p.bx,H/2-zt.k*p.by).scale(zt.k));
-}
-function drawMap(){
- if(!world||!T.length)return;
- gMap.selectAll('*').remove();
- HM=[start.lon,start.lat];
- const maxA=Math.max(200,Math.min(Math.max(...T.filter(vis).map(t=>t.air),200),max))/R;
- proj=d3.geoAzimuthalEquidistant().rotate([-HM[0],-HM[1]]).scale(Math.min(1400,148/maxA)).translate([W/2,H/2]);
- const path=d3.geoPath(proj);
- const ne=x=>x.attr('vector-effect','non-scaling-stroke').style('pointer-events','none');
- gMap.append('rect').attr('width',W).attr('height',H).attr('fill','var(--surface-0)').on('click',()=>{sel=null;render();});
- ne(gMap.append('path').datum(topojson.feature(world,world.objects.land)).attr('d',path).attr('fill','var(--surface-2)').attr('stroke','var(--border)').attr('stroke-width',0.6));
- ne(gMap.append('path').datum(topojson.mesh(world,world.objects.countries,(a,b)=>a!==b)).attr('d',path).attr('fill','none').attr('stroke','var(--text-muted)').attr('stroke-width',0.9).attr('opacity',0.75));
- const km0=maxA*R,step=km0<=2400?200:km0<=6000?500:1000,top=Math.ceil(km0/step)*step;
- rings=[];
- for(let km=step;km<=top;km+=step){
-  const major=km%1000===0;
-  ne(gMap.append('path').datum(d3.geoCircle().center(HM).radius(km/111.195)()).attr('d',path).attr('fill','none').attr('stroke','var(--text-secondary)').attr('stroke-width',major?1.6:1.1).attr('opacity',major?0.9:0.55).attr('stroke-dasharray','6 5'));
-  rings.push({km,major,first:km===step,last:km===top,lp:proj([HM[0],HM[1]+km/111.195])});
- }
- H0=proj(HM);
- P=pinsOf();
- P.forEach(p=>{const q=proj([p.lon,p.lat]);p.bx=q[0];p.by=q[1];});
- drawPins();
-}
-function layoutLabels(labels,H){
- labels.sort((a,b)=>a.ry-b.ry);
- const placed=[];
- labels.forEach(l=>{
-  let moved=true,guard=0;
-  while(moved&&guard++<60){
-   moved=false;
-   for(const q of placed){
-    if(l.rx<q.rx+q.w+2&&l.rx+l.w+2>q.rx&&l.ry<q.ry+q.hh+2&&l.ry+l.hh+2>q.ry){l.ry=q.ry+q.hh+3;moved=true;}
-   }
-  }
-  l.ry=Math.min(l.ry,H-l.hh-4);
-  placed.push(l);
- });
- return labels;
-}
-function drawPins(){
- if(!proj||!H0)return;
- gPins.selectAll('*').remove();
- const sc=$('mapwrap').clientWidth/W||1,fs=Math.max(6.6,9/sc),k=fs/11;
- const h=zt.apply(H0);
- rings.forEach(r=>{
-  const q=zt.apply(r.lp);
-  if(q[0]<0||q[0]>W||q[1]<8||q[1]>H)return;
-  gPins.append('text').attr('x',q[0]).attr('y',q[1]-3).attr('text-anchor','middle').attr('font-size',9.5).attr('font-weight',r.major?500:400).attr('fill','var(--text-muted)').style('pointer-events','none').text(fmt(r.km)+(r.first||r.last?' km':''));
- });
- const labels=[];
- P.forEach(p=>{
-  const q=zt.apply([p.bx,p.by]);let x=q[0],y=q[1];
-  if(Math.hypot(x-h[0],y-h[1])<14){x=h[0]+12;y=h[1]-12;}
-  p.x=x;p.y=y;
-  if(!p.vis.length)return;
-  if(x<-20||x>W+20||y<-20||y>H+20)return;
-  const isSel=sel===p.id,c='var(--fill-'+col(p.v)+')';
-  const grp=gPins.append('g').attr('opacity',sel&&!isSel?0.4:1).style('cursor','pointer').on('click',e=>{e.stopPropagation();sel=(sel===p.id?null:p.id);render();});
-  grp.append('path').attr('d','M'+h[0]+','+h[1]+' Q'+((h[0]+x)/2-(y-h[1])*0.18)+','+((h[1]+y)/2+(x-h[0])*0.18)+' '+x+','+y).attr('fill','none').attr('stroke',c).attr('stroke-width',isSel?2.5:1.5).attr('stroke-linecap','round').attr('opacity',0.6);
-  grp.append('circle').attr('cx',x).attr('cy',y).attr('r',isSel?15:11).attr('fill',c).attr('opacity',0.2);
-  grp.append('circle').attr('cx',x).attr('cy',y).attr('r',isSel?7.5:5.5).attr('fill',c).attr('stroke','var(--surface-2)').attr('stroke-width',2);
-  const tx=grp.append('text').attr('font-size',fs).attr('font-weight',500).attr('fill','var(--text-primary)').text(p.label+' · '+(p.approx?'~':'')+fmt(p.v)+' km');
-  const w=tx.node().getComputedTextLength()+16*k,hh=22*k,dx=x-h[0],dy=y-h[1];
-  let rx,ry;
-  if(Math.abs(dx)>Math.abs(dy)){ry=y-hh/2;rx=dx>0?x+12*k:x-w-12*k;}else{rx=x-w/2;ry=dy>0?y+12*k:y-hh-12*k;}
-  rx=Math.max(4,Math.min(W-w-4,rx));ry=Math.max(4,Math.min(H-hh-4,ry));
-  labels.push({grp,tx,w,hh,rx,ry,ry0:ry,x,y,isSel,k});
- });
- layoutLabels(labels,H).forEach(l=>{
-  if(Math.abs(l.ry-l.ry0)>2){
-   const cx=Math.max(l.rx,Math.min(l.rx+l.w,l.x)),cy=Math.max(l.ry,Math.min(l.ry+l.hh,l.y));
-   l.grp.insert('line',':first-child').attr('x1',l.x).attr('y1',l.y).attr('x2',cx).attr('y2',cy).attr('stroke','var(--text-muted)').attr('stroke-width',0.8).attr('opacity',0.8);
-  }
-  l.grp.insert('rect','text').attr('x',l.rx).attr('y',l.ry).attr('width',l.w).attr('height',l.hh).attr('rx',l.hh/2).attr('fill','var(--surface-2)').attr('stroke',l.isSel?'var(--border-accent)':'var(--border-strong)').attr('stroke-width',l.isSel?1.5:0.5);
-  l.tx.attr('x',l.rx+8*l.k).attr('y',l.ry+l.hh/2+4*l.k);
- });
- gPins.append('circle').attr('cx',h[0]).attr('cy',h[1]).attr('r',13).attr('fill','var(--fill-accent)').attr('opacity',0.2).style('pointer-events','none');
- gPins.append('circle').attr('cx',h[0]).attr('cy',h[1]).attr('r',7).attr('fill','var(--fill-accent)').attr('stroke','var(--surface-2)').attr('stroke-width',2.5).style('pointer-events','none');
- gPins.append('text').attr('x',h[0]).attr('y',h[1]+26).attr('text-anchor','middle').attr('font-size',12).attr('font-weight',500).attr('fill','var(--text-primary)').style('pointer-events','none').text(start.name);
- showPop();
-}
-let nav='google';try{nav=localStorage.getItem('nav')||'google';}catch(e){}
-const streetLike=a=>/\p{L}{2,}\.?\s+\d+[a-zA-Z]?(?:[-/]\d+)?\s*(,|$)/u.test(a);
-const canRoute=t=>true;
-const routeTxt=t=>t.approx?(nav==='waze'?'M\u011bsto ve Waze':'M\u011bsto v map\u00e1ch'):(nav==='waze'?'Otev\u0159\u00edt ve Waze':'Otev\u0159\u00edt v map\u00e1ch');
-const gmaps=t=>nav==='waze'?'https://waze.com/ul?ll='+t.lat+','+t.lon+'&zoom='+(t.approx?12:17):'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((!t.approx&&!streetLike(t.addr))?t.lat+','+t.lon:t.addr);
-function showPop(){
- const pop=$('pop');pop.style.display='none';pop.innerHTML='';
- const p=P.find(x=>x.id===sel);
- if(!p||!proj||!p.vis.length)return;
- const wrap=$('mapwrap'),sc=wrap.clientWidth/W;
- pop.innerHTML='<button class="x" aria-label="Zavřít" id="px">×</button>'+p.vis.map(t=>`<div class="it"><div style="font-weight:500">${esc(t.name)}</div><div>${esc(t.addr)}</div><div>${esc(t.date)}${t.cd.txt?' · <b style="font-weight:500">'+t.cd.txt+'</b>':''}</div>${t.table?'<div>'+esc(t.table)+'</div>':''}${t.category?'<div><span class="cat" style="'+catStyle(t.category)+'">'+esc(t.category)+'</span></div>':''}<div style="color:var(--text-muted)">${esc((t.sources||[]).join(' · '))}</div>${t.approx?'<div class="warn">Přibližná poloha: přesná adresa není k dispozici, místo je určené jen podle města.</div>':''}<div style="color:var(--text-secondary)">Vzdušně ${fmt(t.air)} km${t.road==null?'':', autem '+fmt(t.road)+' km'}</div><div>${[t.url?'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">Odkaz na turnaj</a>':'',canRoute(t)?'<a href="'+gmaps(t)+'" target="_blank" rel="noopener">'+routeTxt(t)+'</a>':''].filter(Boolean).join(' · ')}</div></div>`).join('')+'<div class="t" id="pt"></div>';
- pop.style.display='block';
- const pw=pop.offsetWidth,ph=pop.offsetHeight,cw=wrap.clientWidth,px=p.x*sc,py=p.y*sc;
- const left=Math.max(4,Math.min(cw-pw-4,px-pw/2));
- let top=py-ph-16,flip=false;
- if(top<4){top=py+16;flip=true;}
- pop.style.left=left+'px';pop.style.top=top+'px';
- const t=$('pt');t.style.left=Math.max(10,Math.min(pw-22,px-left-6))+'px';
- if(flip){t.style.top='-6px';t.style.borderLeft='0.5px solid var(--border-strong)';t.style.borderTop='0.5px solid var(--border-strong)';}
- else{t.style.bottom='-6px';t.style.borderRight='0.5px solid var(--border-strong)';t.style.borderBottom='0.5px solid var(--border-strong)';}
- $('px').onclick=()=>{sel=null;render();};
-}
-function render(){
- const ds=$('dsel');ds.innerHTML=chips.map(c=>`<option value="${c[1]}"${c[1]===max?' selected':''}>${c[0]}</option>`).join('');ds.onchange=()=>{max=+ds.value;render();};
- const ON='background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)';
- const tm=new Map();T.forEach(t=>{if(t.table&&t.table.trim())tm.set(tlow(t),t.table.trim());});
- const tb=[...tm.entries()].sort((a,b)=>a[1].localeCompare(b[1]));
- const tl=$('tlabel'),ts=$('tsel');
- if(tb.length){tl.style.display='flex';ts.innerHTML='<option value="">Všechny</option>'+tb.map(([k,n])=>`<option value="${esc(k)}"${tbl===k?' selected':''}>${esc(n)}</option>`).join('');ts.onchange=()=>{tbl=ts.value||null;render();};}else tl.style.display='none';
- const ORDER=['ITSF 250','ITSF 500','ITSF 750','World Series','World Champions League','World Cup','Gold Finals','Americas Cup'];
- const cs=new Set();T.forEach(t=>{if(t.category)cs.add(t.category);});
- const cl=[...cs].sort((a,b)=>{const ia=ORDER.indexOf(a),ib=ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b);});
- const cc=$('clabel'),cse=$('csel');
- if(cl.length){cc.style.display='flex';cse.innerHTML='<option value="">V\u0161echny</option>'+cl.map(n=>`<option value="${esc(n)}"${cat===n?' selected':''}>${esc(n)}</option>`).join('');cse.onchange=()=>{cat=cse.value||null;sel=null;render();};}else cc.style.display='none';
- const sm=new Set();T.forEach(t=>(t.sources||[]).forEach(x=>sm.add(x)));
- const sl=[...sm].sort();
- const ss=$('ssel');ss.innerHTML='<option value="">Všechny</option>'+sl.map(x=>`<option value="${esc(x)}"${srcF===x?' selected':''}>${esc(x)}</option>`).join('');ss.onchange=()=>{srcF=ss.value||null;render();};
- $('slabel').style.display=sl.length>1?'flex':'none';
- const L=T.filter(vis).sort((a,b)=>{
-  const fa=a.cd.n===1e8?1:0,fb=b.cd.n===1e8?1:0;
-  return fa-fb||(sortKey==='km'?val(a)-val(b):a.cd.n-b.cd.n||val(a)-val(b));
- });
- $('cnt').textContent=L.length;
- if(!L.length)$('list').innerHTML='<div style="padding:14px;color:var(--text-secondary)">Žádný turnaj v tomto rozsahu. Zvol větší vzdálenost.</div>';
- if(L.length)$('list').innerHTML=L.map(t=>{const on=sel===t.id;return `
- <div data-id="${t.id}" style="cursor:pointer;background:var(--surface-2);border-radius:12px;${on?'border:2px solid var(--border-accent);padding:8.5px 11.5px':'border:0.5px solid var(--border);padding:10px 12px'}">
-  <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
-   <div style="min-width:0"><div style="font-size:14px;font-weight:500;line-height:1.35">${esc(t.name)}</div>
-   <div style="font-size:12px;color:var(--text-secondary);margin-top:2px">${esc(t.addr)}${t.date?' · '+esc(t.date):''}</div></div>
-   <div style="text-align:right;white-space:nowrap"><div style="font-size:15px;font-weight:500;color:var(--text-${col(val(t))})">${t.approx?'~':''}${fmt(val(t))} km</div><div style="font-size:11px;color:var(--text-muted)">${t.road==null?'vzdušně':'autem'}</div></div>
-  </div>
-  ${t.approx?'<div class="warn"><b style="font-weight:500">Přibližná poloha:</b> přesná adresa není k dispozici, vzdálenost i odkaz do map vedou do centra města.</div>':''}
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;min-height:24px">
-   <span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${t.cd.txt?`<span style="font-size:12px;background:var(--bg-accent);color:var(--text-accent);padding:2px 10px;border-radius:999px">${t.cd.txt}</span>`:''}${t.category?`<span class="cat" style="${catStyle(t.category)}">${esc(t.category)}</span>`:''}</span>
-   ${t.url?`<a class="gm" href="${esc(t.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:12px">Odkaz na turnaj ↗</a>`:''}
-  </div>
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;min-height:24px">
-   <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${t.table?(logoFor(t)?`<span class="lg" title="${esc(t.table)}"><img src="${esc(logoFor(t))}" alt="${esc(t.table)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span style="display:none;font-size:12px;color:#222">${esc(t.table)}</span></span>`:`<span style="font-size:12px;border:0.5px solid var(--border-strong);padding:2px 10px;border-radius:999px">${esc(t.table)}</span>`):''}<span style="font-size:11px;color:var(--text-muted)">${esc((t.sources||[]).join(' · '))}</span></span>
-   ${canRoute(t)?`<a class="gm" href="${gmaps(t)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:12px">${routeTxt(t)} ↗</a>`:''}
-  </div></div>`;}).join('');
- document.querySelectorAll('#list [data-id]').forEach(el=>el.onclick=()=>{sel=(sel===el.dataset.id?null:el.dataset.id);render();if(sel)focusPin(sel);if(window.innerWidth<=820)$('map').scrollIntoView({behavior:'smooth',block:'nearest'});});
- $('note').textContent=(skipped?skipped+' turnajů se nepodařilo umístit na mapu. ':'')+'Klikni na kartu nebo bod na mapě pro detail. Kruhy na mapě jsou po 200 km vzdušnou čarou.';
- drawMap();
-}
-async function setStart(q){
- $('msg').textContent='';
- try{
-  const j=await (await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q))).json();
-  if(!j[0]){$('msg').textContent='Místo „'+q+'“ se nepodařilo najít.';return;}
-  start={name:q,lat:+j[0].lat,lon:+j[0].lon};SV('start',start);sel=null;resetZoom();recalc();
- }catch(e){$('msg').textContent='Hledání místa selhalo, zkus to znovu.';}
-}
-$('start').value=start.name;
-$('sf').onsubmit=e=>{e.preventDefault();const q=$('start').value.trim();if(q)setStart(q);};
-$('rf').onclick=()=>{
- const b=$('rf');b.disabled=true;b.textContent='Obnovuji…';
- fetch('data/tournaments.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{prepare(j);b.textContent='✓ Obnoveno';}).catch(()=>{b.textContent='Chyba';}).finally(()=>setTimeout(()=>{b.disabled=false;b.textContent='↻ Obnovit';},1800));
+(() => {
+'use strict';
+
+/* ======================================================================================
+   1. Pomocné funkce
+   ====================================================================================== */
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Math.round(n).toLocaleString('cs-CZ').replace(/ /g, ' ');
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/ł/g, 'l').replace(/ø/g, 'o').replace(/đ/g, 'd');
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* soukromý režim apod. */ } },
 };
-$('nsel').value=nav;
-$('nsel').onchange=()=>{nav=$('nsel').value;try{localStorage.setItem('nav',nav);}catch(e){}render();};
-$('sort').onchange=e=>{sortKey=e.target.value;render();};
-window.addEventListener('resize',drawPins);
-$('zin').onclick=()=>svg.transition().duration(250).call(zoomB.scaleBy,1.7);
-$('zout').onclick=()=>svg.transition().duration(250).call(zoomB.scaleBy,1/1.7);
-$('zrs').onclick=()=>svg.transition().duration(250).call(zoomB.transform,d3.zoomIdentity);
-fetch('data/tournaments.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(prepare).catch(()=>{$('upd').textContent='Data se nepodařilo načíst';});
-d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(w=>{world=w;drawMap();}).catch(()=>{$('map').innerHTML='<p style="font-size:13px;color:var(--text-secondary);padding:12px;line-height:1.5">Mapu se nepodařilo načíst.</p>';});
-</script></body></html>
+async function fetchJSON(url, ms = 15000, opts = {}) {
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), ms);
+  try {
+    const r = await fetch(url, { ...opts, signal: ac.signal });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(to); }
+}
+const fresh = url => url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now();
+
+/* ======================================================================================
+   2. Stav aplikace
+   ====================================================================================== */
+const R = 6371, W = 400, H = 380;          // poloměr Země (km), rozměry mapy (viewBox)
+const DEFAULTS = { max: 1000, tbl: '', src: '', cat: '', sort: 'days', past: false };
+const S = {
+  T: [], logos: {}, meta: null, updated: null, skipped: 0,
+  start: { name: 'Praha', lon: 14.43, lat: 50.08 },
+  sel: null, world: null,
+  ...DEFAULTS, ...(store.get('prefs.v3') || {}),
+};
+{ const s = store.get('start'); if (s && isFinite(s.lat) && isFinite(s.lon) && s.name) S.start = s; }   // dřív se uložený začátek nenačítal
+const savePrefs = () => store.set('prefs.v3', { max: S.max, tbl: S.tbl, src: S.src, cat: S.cat, sort: S.sort, past: S.past });
+
+/* ======================================================================================
+   3. Datumy a odpočet
+   ====================================================================================== */
+const DAY = 864e5;
+const MON = { jan:0, feb:1, mar:2, apr:3, may:4, jun:5, jul:6, aug:7, sep:8, oct:9, nov:10, dec:11 };
+const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+let TODAY = startOfDay(new Date());
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const isoToDate = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+
+/** Záložní parser textového data ("9 - 10 Jan", "29 Jul - 1 Aug 2027"), když data neobsahují ISO start/end. */
+function parseDate(s) {
+  if (!s) return null;
+  let m, d1, d2, m1, m2;
+  if ((m = s.match(/(\d{1,2})\s*([A-Za-z]{3})?[a-z]*\s*[-–]\s*(\d{1,2})\s*([A-Za-z]{3})/))) {
+    d1 = +m[1]; d2 = +m[3]; m2 = MON[m[4].toLowerCase()]; m1 = m[2] ? MON[m[2].toLowerCase()] : m2;
+  } else if ((m = s.match(/(\d{1,2})\s*([A-Za-z]{3})/))) {
+    d1 = d2 = +m[1]; m1 = m2 = MON[m[2].toLowerCase()];
+  } else return null;
+  if (m1 == null || m2 == null) return null;
+  const ym = s.match(/\b(20\d\d)\b/), Y = ym ? +ym[1] : TODAY.getFullYear();
+  let a = new Date(Y, m1, d1), b = new Date(Y + (m2 < m1 ? 1 : 0), m2, d2);
+  if (!ym && b < TODAY - 14 * DAY) { a = new Date(Y + 1, m1, d1); b = new Date(Y + 1 + (m2 < m1 ? 1 : 0), m2, d2); }
+  return { a, b };
+}
+function rangeOf(t) {
+  const a = isoToDate(t.start), b = isoToDate(t.end);
+  return a && b ? { a, b } : parseDate(t.date);
+}
+function countdown(t) {
+  const r = rangeOf(t);
+  if (!r) return { n: 1e9, state: 'unknown', txt: '' };
+  if (TODAY > r.b) return { n: 1e8, state: 'past', txt: 'již proběhl' };
+  if (TODAY >= r.a) return { n: 0, state: 'now', txt: TODAY - r.a === 0 && r.a - r.b === 0 ? 'dnes' : 'právě probíhá' };
+  const n = Math.round((r.a - TODAY) / DAY);
+  return { n, state: 'future', txt: n === 1 ? 'zítra' : 'za ' + n + ' ' + (n < 5 ? 'dny' : 'dní') };
+}
+
+/* ======================================================================================
+   4. Vzdálenosti (vzdušně + autem přes OSRM)
+   ====================================================================================== */
+const hav = (a, b) => {
+  const r = Math.PI / 180, dl = (b[1] - a[1]) * r, dn = (b[0] - a[0]) * r;
+  const x = Math.sin(dl / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dn / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+};
+const val = t => t.road ?? t.air;
+const col = k => k < 300 ? 'success' : k < 600 ? 'warning' : 'danger';
+
+const ROAD_MAX_AIR = 3500, ROAD_CACHE_MAX = 800;
+const roadCache = store.get('road.v3') || {};
+const roadFailed = new Set();
+let roadGen = 0, roadSaveTimer = 0;
+const roadKey = t => [S.start.lat, S.start.lon, t.lat, t.lon].map(n => n.toFixed(3)).join();
+function persistRoads() {
+  clearTimeout(roadSaveTimer);
+  roadSaveTimer = setTimeout(() => {
+    const keys = Object.keys(roadCache);
+    keys.slice(0, Math.max(0, keys.length - ROAD_CACHE_MAX)).forEach(k => delete roadCache[k]);
+    store.set('road.v3', roadCache);
+  }, 800);
+}
+/** Dopočítá vzdálenost autem; max. 3 souběžné dotazy, výsledky se ukládají do cache. */
+function fetchRoads() {
+  const g = ++roadGen;
+  const queue = [];
+  for (const t of S.T) {
+    const k = roadKey(t);
+    if (roadCache[k] != null) t.road = roadCache[k];
+    else if (t.air <= ROAD_MAX_AIR && !roadFailed.has(k)) queue.push(t);
+  }
+  const worker = async () => {
+    while (queue.length && g === roadGen) {
+      const t = queue.shift(), k = roadKey(t);
+      try {
+        const j = await fetchJSON(`https://router.project-osrm.org/route/v1/driving/${S.start.lon},${S.start.lat};${t.lon},${t.lat}?overview=false`, 9000);
+        const d = j.routes && j.routes[0] && j.routes[0].distance;
+        if (d != null) { roadCache[k] = d / 1000; persistRoads(); if (g === roadGen) t.road = d / 1000; } else roadFailed.add(k);
+      } catch (e) { roadFailed.add(k); }
+      if (g === roadGen) scheduleRender();
+      await sleep(80);
+    }
+  };
+  worker(); worker(); worker();
+}
+function recalc() {
+  S.T.forEach(t => { t.air = hav([S.start.lon, S.start.lat], [t.lon, t.lat]); t.road = null; });
+  fetchRoads();
+  render();
+}
+
+/* ======================================================================================
+   5. Načtení dat
+   ====================================================================================== */
+const SRC_FAIL_NOTE = 'se při poslední aktualizaci nepodařilo načíst, zobrazuji jeho starší data.';
+async function loadData() {
+  try {
+    const j = await fetchJSON(fresh('data/tournaments.json'), 15000, { cache: 'no-store' });
+    S.logos = j.logos || {};
+    S.meta = j.meta || null;
+    S.updated = j.updated ? new Date(j.updated) : null;
+    const all = j.tournaments || [];
+    S.T = all.filter(t => t.lat != null && t.lon != null).map((t, i) => ({ ...t, k: i, sources: t.sources || ['ITSF'], id: t.lat.toFixed(2) + ',' + t.lon.toFixed(2) }));
+    S.skipped = all.length - S.T.length;
+    S.T.forEach(t => { t.cd = countdown(t); });
+    renderMeta();
+    recalc();
+    return true;
+  } catch (e) {
+    renderMeta(e);
+    return false;
+  }
+}
+function renderMeta(err) {
+  const ban = $('banner');
+  ban.className = 'banner'; ban.hidden = true; ban.innerHTML = '';
+  if (err && !S.T.length) {
+    $('upd').textContent = 'Data se nepodařilo načíst';
+    ban.className = 'banner err'; ban.hidden = false;
+    ban.innerHTML = 'Data turnajů se nepodařilo načíst. <button type="button" id="retry">Zkusit znovu</button>';
+    $('retry').onclick = () => loadData();
+    return;
+  }
+  const msgs = [];
+  if (S.updated) {
+    $('upd').textContent = 'Aktualizováno ' + S.updated.toLocaleDateString('cs-CZ');
+    const age = Math.floor((Date.now() - S.updated) / DAY);
+    if (age >= 3) msgs.push(`Data jsou stará ${age} dní (poslední aktualizace ${S.updated.toLocaleDateString('cs-CZ')}) – automatická aktualizace pravděpodobně neběží.`);
+  } else $('upd').textContent = 'Datum aktualizace neznámé';
+  if (err) msgs.push('Obnovení dat se nepodařilo, zobrazuji dříve načtená data.');
+  const src = (S.meta && S.meta.sources) || {};
+  Object.keys(src).filter(k => src[k].ok === false).forEach(k => msgs.push(`Zdroj ${k} ${SRC_FAIL_NOTE}`));
+  if (msgs.length) { ban.hidden = false; ban.innerHTML = msgs.map(esc).join('<br>'); }
+  const items = Object.keys(src).map(k => src[k].ok === false ? `<span class="bad">${esc(k)} ✗</span>` : src[k].ok ? `<span class="ok">${esc(k)} ✓</span>` : '').filter(Boolean);
+  $('foot').innerHTML = (items.length ? 'Stav zdrojů: ' + items.join(' · ') + '<br>' : '') +
+    'Data: tablesoccer.org (ITSF), worldfoosballtour.com, players4players.de. Mapa a vyhledávání míst: © přispěvatelé OpenStreetMap (Nominatim), trasy OSRM, hranice států Natural Earth.';
+}
+
+/* ======================================================================================
+   6. Filtry a řazení
+   ====================================================================================== */
+const ORDER = ['ITSF 250', 'ITSF 500', 'ITSF 750', 'World Series', 'World Champions League', 'World Cup', 'Gold Finals', 'Americas Cup'];
+const CATCOL = [['champions league', '#b565e8'], ['world series', '#f4676a'], ['world cup', '#d92fc4'], ['finals', '#b8a060'], ['750', '#f58a2a'], ['500', '#f2c230'], ['250', '#3fcf8e']];
+const catStyle = c => {
+  const m = CATCOL.find(x => (c || '').toLowerCase().includes(x[0]));
+  return m ? `border:1px solid ${m[1]};background:color-mix(in srgb,${m[1]} 18%,transparent)` : 'border:.5px solid var(--border-strong)';
+};
+const tlow = t => (t.table || '').trim().toLowerCase();
+function visible(t) {
+  return val(t) <= S.max && (!S.tbl || tlow(t) === S.tbl) && (!S.src || t.sources.includes(S.src)) &&
+    (!S.cat || (t.category || '') === S.cat) && (S.past || t.cd.state !== 'past');
+}
+function listOf() {
+  const rank = t => t.cd.state === 'past' ? 1 : 0;
+  return S.T.filter(visible).sort((a, b) => rank(a) - rank(b) ||
+    (S.sort === 'km' ? val(a) - val(b) : a.cd.n - b.cd.n || val(a) - val(b)));
+}
+const DIST = [['Vše', 1e9], ['do 600 km', 600], ['do 1 000 km', 1000], ['do 2 000 km', 2000]];
+const filterSig = {};
+function fillSelect(id, labelId, opts, cur, key) {
+  const sel = $(id), sig = JSON.stringify(opts);
+  if (filterSig[id] !== sig) {
+    filterSig[id] = sig;
+    sel.innerHTML = '<option value="">Všechny</option>' + opts.map(([v, n]) => `<option value="${esc(v)}">${esc(n)}</option>`).join('');
+  }
+  if (cur && !opts.some(o => o[0] === cur)) { S[key] = ''; savePrefs(); cur = ''; }
+  sel.value = cur;
+  $(labelId).hidden = !opts.length;
+}
+function syncFilters() {
+  const ds = $('dsel');
+  if (!ds.options.length) ds.innerHTML = DIST.map(c => `<option value="${c[1]}">${c[0]}</option>`).join('');
+  ds.value = String(S.max);
+  if (ds.value !== String(S.max)) { S.max = DEFAULTS.max; ds.value = String(S.max); }
+  const tm = new Map(); S.T.forEach(t => { if (t.table && t.table.trim()) tm.set(tlow(t), t.table.trim()); });
+  fillSelect('tsel', 'tlabel', [...tm.entries()].sort((a, b) => a[1].localeCompare(b[1])), S.tbl, 'tbl');
+  const cs = new Set(); S.T.forEach(t => { if (t.category) cs.add(t.category); });
+  const cl = [...cs].sort((a, b) => { const ia = ORDER.indexOf(a), ib = ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b); });
+  fillSelect('csel', 'clabel', cl.map(c => [c, c]), S.cat, 'cat');
+  const sm = new Set(); S.T.forEach(t => t.sources.forEach(x => sm.add(x)));
+  const sl = [...sm].sort();
+  fillSelect('ssel', 'slabel', sl.length > 1 ? sl.map(x => [x, x]) : [], S.src, 'src');
+  $('past').checked = S.past;
+  $('sort').value = S.sort;
+  $('reset').hidden = !(S.max !== DEFAULTS.max || S.tbl || S.src || S.cat || S.past);
+}
+
+/* ======================================================================================
+   7. Odkazy do map a kalendář
+   ====================================================================================== */
+const streetLike = a => /\p{L}{2,}\.?\s+\d+[a-zA-Z]?(?:[-/]\d+)?\s*(,|$)/u.test(a);
+const navUrl = (t, n) => n === 'waze'
+  ? `https://waze.com/ul?ll=${t.lat},${t.lon}&zoom=${t.approx ? 12 : 17}`
+  : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(!t.approx && !streetLike(t.addr) ? t.lat + ',' + t.lon : t.addr);
+const routeLinks = t => (t.approx ? 'Město: ' : 'Navigovat: ') +
+  [['google', 'Google Maps'], ['waze', 'Waze']].map(([n, l]) => `<a href="${esc(navUrl(t, n))}" target="_blank" rel="noopener">${l} ↗</a>`).join(' · ');
+
+function icsFor(t) {
+  const r = rangeOf(t); if (!r) return null;
+  const d = x => ymd(x).replace(/-/g, '');
+  const next = new Date(r.b.getFullYear(), r.b.getMonth(), r.b.getDate() + 1);   // DTEND je u celodenních událostí exkluzivní
+  const e = s => String(s || '').replace(/\\/g, '\\\\').replace(/[,;]/g, '\\$&').replace(/\r?\n/g, '\\n');
+  const fold = l => { const o = []; while (l.length > 74) { o.push(l.slice(0, 74)); l = ' ' + l.slice(74); } o.push(l); return o.join('\r\n'); };
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//turnaje-stolni-fotbal//CS', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    'UID:' + t.id + '-' + d(r.a) + '@turnaje-stolni-fotbal', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''),
+    'DTSTART;VALUE=DATE:' + d(r.a), 'DTEND;VALUE=DATE:' + d(next), 'SUMMARY:' + e(t.name), 'LOCATION:' + e(t.addr),
+    t.url ? 'URL:' + t.url : '', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).map(fold).join('\r\n') + '\r\n';
+}
+function downloadIcs(t) {
+  const txt = icsFor(t); if (!txt) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar;charset=utf-8' }));
+  a.download = (norm(t.name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'turnaj') + '.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ======================================================================================
+   8. Seznam turnajů
+   ====================================================================================== */
+function logoFor(t) {
+  const n = (t.table || '').trim().toLowerCase();
+  if (!n) return '';
+  for (const k in S.logos) if (n.includes(k) || k.includes(n)) return S.logos[k];
+  return '';
+}
+function cityOf(t) {
+  if (t.city) return t.city;
+  const p = (t.addr || '').split(',').map(x => x.trim()).filter(Boolean);
+  if (t.approx && p[0] && p[0].length < 40) return p[0];
+  for (let i = 0; i < p.length - 1; i++) {
+    if (/^\d[\d\s-]*$/.test(p[i])) { if (p[i + 1] && i + 1 < p.length - 1) return p[i + 1]; continue; }
+    const m = p[i].match(/^\d[\d\s-]*\s+(.+)$/);
+    if (m) { if (/^[A-Z]{2}$/.test(m[1]) && p[i + 1] && i + 1 < p.length - 1) return p[i + 1]; return m[1]; }
+  }
+  return t.name.length > 24 ? t.name.slice(0, 23) + '…' : t.name;
+}
+function tableBadge(t) {
+  if (!t.table) return '';
+  const lg = logoFor(t);
+  return lg
+    ? `<span class="lg" title="${esc(t.table)}"><img src="${esc(lg)}" alt="${esc(t.table)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span style="display:none">${esc(t.table)}</span></span>`
+    : `<span class="tbl">${esc(t.table)}</span>`;
+}
+function cardHtml(t) {
+  const on = S.sel === t.id, past = t.cd.state === 'past', v = val(t);
+  return `<article class="card${on ? ' on' : ''}" data-id="${esc(t.id)}" data-k="${t.k}" tabindex="0" aria-label="${esc(t.name)}">
+  <div class="row">
+   <div style="min-width:0"><div class="name">${esc(t.name)}</div><div class="sub">${esc(t.addr)}${t.date ? ' · ' + esc(t.date) : ''}</div></div>
+   <div class="km ${col(v)}"><b>${t.approx ? '~' : ''}${fmt(v)} km</b><small>${t.road == null ? 'vzdušně' : 'autem'}</small></div>
+  </div>
+  ${t.approx ? '<div class="warn"><b style="font-weight:500">Přibližná poloha:</b> přesná adresa není k dispozici, vzdálenost i odkaz do map vedou do centra města.</div>' : ''}
+  <div class="row mid">
+   <span class="chips">${t.cd.txt ? `<span class="chip${past ? ' past' : ''}">${t.cd.txt}</span>` : ''}${t.category ? `<span class="cat" style="${catStyle(t.category)}">${esc(t.category)}</span>` : ''}</span>
+   ${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener" style="font-size:12px">Odkaz na turnaj ↗</a>` : ''}
+  </div>
+  <div class="row mid">
+   <span class="chips">${tableBadge(t)}<span class="src">${esc(t.sources.join(' · '))}</span></span>
+   <span class="acts"><span>${routeLinks(t)}</span>${!past && rangeOf(t) ? '<button type="button" class="linkbtn" data-ics="1">Do kalendáře</button>' : ''}</span>
+  </div></article>`;
+}
+let lastListHtml = '';
+function renderList(L) {
+  const html = L.length ? L.map(cardHtml).join('')
+    : `<div class="empty">${S.T.length ? 'Žádný turnaj neodpovídá filtrům. Zvol větší vzdálenost nebo <button type="button" class="linkbtn" id="reset2">zruš filtry</button>.' : 'Žádné turnaje k zobrazení.'}</div>`;
+  if (html === lastListHtml) return;                   // beze změny = nesahat do DOM (zachová fokus a scroll)
+  const keep = document.activeElement && document.activeElement.closest && document.activeElement.closest('#list [data-k]');
+  const kk = keep ? keep.dataset.k : null;
+  lastListHtml = html;
+  $('list').innerHTML = html;
+  if (kk != null) { const el = $('list').querySelector(`[data-k="${kk}"]`); if (el) el.focus({ preventScroll: true }); }
+  const r2 = $('reset2'); if (r2) r2.onclick = resetFilters;
+}
+function selectTournament(id) {
+  S.sel = S.sel === id ? null : id;
+  render();
+  if (S.sel) { focusPin(S.sel); if (innerWidth <= 820 && S.world) $('map').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+}
+$('list').addEventListener('click', e => {
+  const card = e.target.closest('[data-k]'); if (!card) return;
+  if (e.target.closest('[data-ics]')) { downloadIcs(S.T[+card.dataset.k]); return; }
+  if (e.target.closest('a')) return;
+  selectTournament(card.dataset.id);
+});
+$('list').addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-k]')) { e.preventDefault(); selectTournament(e.target.dataset.id); }
+});
+
+/* ======================================================================================
+   9. Mapa (D3)
+   ====================================================================================== */
+const MAP_OK = !!(window.d3 && window.topojson);
+let svg, gMap, gPins, zoomB, zt, HM = null, H0 = null, proj = null, rings = [], P = [], mapSig = '';
+if (MAP_OK) {
+  zt = d3.zoomIdentity;
+  svg = d3.select('#map').append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('role', 'img')
+    .attr('aria-label', 'Mapa turnajů se vzdálenostmi od výchozího bodu');
+  gMap = svg.append('g'); gPins = svg.append('g');
+  svg.style('cursor', 'grab').style('touch-action', 'pan-y');
+  zoomB = d3.zoom().scaleExtent([1, 12]).extent([[0, 0], [W, H]]).translateExtent([[0, 0], [W, H]])
+    .filter(e => { if (e.type === 'touchstart') return e.touches.length > 1 || zt.k > 1.01; return (!e.ctrlKey || e.type === 'wheel') && !e.button; })
+    .on('zoom', e => { zt = e.transform; gMap.attr('transform', zt); svg.style('touch-action', zt.k > 1.01 ? 'none' : 'pan-y'); drawPins(); });
+  svg.call(zoomB).on('dblclick.zoom', null);
+} else {
+  $('map').innerHTML = '<p class="mapnote">Mapu se nepodařilo načíst (chybí knihovna D3). Seznam turnajů funguje i bez ní.</p>';
+  document.querySelector('.zoom').hidden = true;
+}
+const resetZoom = () => { if (MAP_OK) { zt = d3.zoomIdentity; svg.call(zoomB.transform, d3.zoomIdentity); } };
+
+function pinsOf() {
+  const m = new Map();
+  S.T.forEach(t => { if (!m.has(t.id)) m.set(t.id, { id: t.id, lat: t.lat, lon: t.lon, items: [] }); m.get(t.id).items.push(t); });
+  return [...m.values()].map(p => {
+    p.vis = p.items.filter(visible);
+    p.v = p.vis.length ? Math.min(...p.vis.map(val)) : 1e9;
+    p.label = cityOf(p.items[0]) + (p.vis.length > 1 ? ' (' + p.vis.length + ')' : '');
+    p.approx = p.vis.some(t => t.approx);
+    return p;
+  });
+}
+function focusPin(id) {
+  if (!MAP_OK) return;
+  const p = P.find(x => x.id === id); if (!p) return;
+  const q = zt.apply([p.bx, p.by]);
+  if (q[0] > 24 && q[0] < W - 24 && q[1] > 24 && q[1] < H - 24) return;
+  svg.transition().duration(450).call(zoomB.transform, d3.zoomIdentity.translate(W / 2 - zt.k * p.bx, H / 2 - zt.k * p.by).scale(zt.k));
+}
+function drawMap() {
+  if (!MAP_OK || !S.world || !S.T.length) return;
+  const np = pinsOf();
+  const sig = [S.start.lat, S.start.lon, S.max, S.sel, ...np.map(p => p.id + ':' + Math.round(p.v) + ':' + p.vis.length + (p.approx ? '~' : ''))].join('|');
+  if (sig === mapSig) return;                          // nic se nezměnilo = nepřekreslovat (P zůstává s vypočtenými pozicemi)
+  mapSig = sig; P = np;
+  gMap.selectAll('*').remove();
+  HM = [S.start.lon, S.start.lat];
+  const vis = S.T.filter(visible);
+  const maxA = Math.max(200, Math.min(Math.max(...vis.map(t => t.air), 200), S.max)) / R;
+  proj = d3.geoAzimuthalEquidistant().rotate([-HM[0], -HM[1]]).scale(Math.min(1400, 148 / maxA)).translate([W / 2, H / 2]);
+  const path = d3.geoPath(proj);
+  const ne = x => x.attr('vector-effect', 'non-scaling-stroke').style('pointer-events', 'none');
+  gMap.append('rect').attr('width', W).attr('height', H).attr('fill', 'var(--surface-0)').on('click', () => { S.sel = null; render(); });
+  ne(gMap.append('path').datum(topojson.feature(S.world, S.world.objects.land)).attr('d', path).attr('fill', 'var(--surface-2)').attr('stroke', 'var(--border)').attr('stroke-width', 0.6));
+  ne(gMap.append('path').datum(topojson.mesh(S.world, S.world.objects.countries, (a, b) => a !== b)).attr('d', path).attr('fill', 'none').attr('stroke', 'var(--text-muted)').attr('stroke-width', 0.9).attr('opacity', 0.75));
+  const km0 = maxA * R, step = km0 <= 2400 ? 200 : km0 <= 6000 ? 500 : 1000, top = Math.ceil(km0 / step) * step;
+  rings = [];
+  for (let km = step; km <= top; km += step) {
+    const major = km % 1000 === 0;
+    ne(gMap.append('path').datum(d3.geoCircle().center(HM).radius(km / 111.195)()).attr('d', path).attr('fill', 'none').attr('stroke', 'var(--text-secondary)')
+      .attr('stroke-width', major ? 1.6 : 1.1).attr('opacity', major ? 0.9 : 0.55).attr('stroke-dasharray', '6 5'));
+    rings.push({ km, major, first: km === step, last: km === top, lp: proj([HM[0], HM[1] + km / 111.195]) });
+  }
+  H0 = proj(HM);
+  P.forEach(p => { const q = proj([p.lon, p.lat]); p.bx = q[0]; p.by = q[1]; });
+  drawPins();
+}
+function layoutLabels(labels) {
+  labels.sort((a, b) => a.ry - b.ry);
+  const placed = [];
+  labels.forEach(l => {
+    let moved = true, guard = 0;
+    while (moved && guard++ < 60) {
+      moved = false;
+      for (const q of placed) if (l.rx < q.rx + q.w + 2 && l.rx + l.w + 2 > q.rx && l.ry < q.ry + q.hh + 2 && l.ry + l.hh + 2 > q.ry) { l.ry = q.ry + q.hh + 3; moved = true; }
+    }
+    l.ry = Math.min(l.ry, H - l.hh - 4);
+    placed.push(l);
+  });
+  return labels;
+}
+function drawPins() {
+  if (!MAP_OK || !proj || !H0) return;
+  gPins.selectAll('*').remove();
+  const sc = $('mapwrap').clientWidth / W || 1, fs = Math.max(6.6, 9 / sc), k = fs / 11, h = zt.apply(H0);
+  rings.forEach(r => {
+    const q = zt.apply(r.lp);
+    if (q[0] < 0 || q[0] > W || q[1] < 8 || q[1] > H) return;
+    gPins.append('text').attr('x', q[0]).attr('y', q[1] - 3).attr('text-anchor', 'middle').attr('font-size', 9.5).attr('font-weight', r.major ? 500 : 400)
+      .attr('fill', 'var(--text-muted)').style('pointer-events', 'none').text(fmt(r.km) + (r.first || r.last ? ' km' : ''));
+  });
+  const labels = [];
+  P.forEach(p => {
+    const q = zt.apply([p.bx, p.by]); let x = q[0], y = q[1];
+    if (Math.hypot(x - h[0], y - h[1]) < 14) { x = h[0] + 12; y = h[1] - 12; }
+    p.x = x; p.y = y;
+    if (!p.vis.length || x < -20 || x > W + 20 || y < -20 || y > H + 20) return;
+    const isSel = S.sel === p.id, c = 'var(--fill-' + col(p.v) + ')';
+    const grp = gPins.append('g').attr('opacity', S.sel && !isSel ? 0.4 : 1).style('cursor', 'pointer').on('click', e => { e.stopPropagation(); S.sel = S.sel === p.id ? null : p.id; render(); });
+    grp.append('path').attr('d', `M${h[0]},${h[1]} Q${(h[0] + x) / 2 - (y - h[1]) * 0.18},${(h[1] + y) / 2 + (x - h[0]) * 0.18} ${x},${y}`).attr('fill', 'none').attr('stroke', c)
+      .attr('stroke-width', isSel ? 2.5 : 1.5).attr('stroke-linecap', 'round').attr('opacity', 0.6);
+    grp.append('circle').attr('cx', x).attr('cy', y).attr('r', isSel ? 15 : 11).attr('fill', c).attr('opacity', 0.2);
+    grp.append('circle').attr('cx', x).attr('cy', y).attr('r', isSel ? 7.5 : 5.5).attr('fill', c).attr('stroke', 'var(--surface-2)').attr('stroke-width', 2);
+    const tx = grp.append('text').attr('font-size', fs).attr('font-weight', 500).attr('fill', 'var(--text-primary)').text(p.label + ' · ' + (p.approx ? '~' : '') + fmt(p.v) + ' km');
+    const w = tx.node().getComputedTextLength() + 16 * k, hh = 22 * k, dx = x - h[0], dy = y - h[1];
+    let rx, ry;
+    if (Math.abs(dx) > Math.abs(dy)) { ry = y - hh / 2; rx = dx > 0 ? x + 12 * k : x - w - 12 * k; } else { rx = x - w / 2; ry = dy > 0 ? y + 12 * k : y - hh - 12 * k; }
+    rx = Math.max(4, Math.min(W - w - 4, rx)); ry = Math.max(4, Math.min(H - hh - 4, ry));
+    labels.push({ grp, tx, w, hh, rx, ry, ry0: ry, x, y, isSel, k });
+  });
+  layoutLabels(labels).forEach(l => {
+    if (Math.abs(l.ry - l.ry0) > 2) {
+      const cx = Math.max(l.rx, Math.min(l.rx + l.w, l.x)), cy = Math.max(l.ry, Math.min(l.ry + l.hh, l.y));
+      l.grp.insert('line', ':first-child').attr('x1', l.x).attr('y1', l.y).attr('x2', cx).attr('y2', cy).attr('stroke', 'var(--text-muted)').attr('stroke-width', 0.8).attr('opacity', 0.8);
+    }
+    l.grp.insert('rect', 'text').attr('x', l.rx).attr('y', l.ry).attr('width', l.w).attr('height', l.hh).attr('rx', l.hh / 2).attr('fill', 'var(--surface-2)')
+      .attr('stroke', l.isSel ? 'var(--border-accent)' : 'var(--border-strong)').attr('stroke-width', l.isSel ? 1.5 : 0.5);
+    l.tx.attr('x', l.rx + 8 * l.k).attr('y', l.ry + l.hh / 2 + 4 * l.k);
+  });
+  gPins.append('circle').attr('cx', h[0]).attr('cy', h[1]).attr('r', 13).attr('fill', 'var(--fill-accent)').attr('opacity', 0.2).style('pointer-events', 'none');
+  gPins.append('circle').attr('cx', h[0]).attr('cy', h[1]).attr('r', 7).attr('fill', 'var(--fill-accent)').attr('stroke', 'var(--surface-2)').attr('stroke-width', 2.5).style('pointer-events', 'none');
+  gPins.append('text').attr('x', h[0]).attr('y', h[1] + 26).attr('text-anchor', 'middle').attr('font-size', 12).attr('font-weight', 500).attr('fill', 'var(--text-primary)').style('pointer-events', 'none').text(S.start.name);
+  showPop();
+}
+function showPop() {
+  const pop = $('pop'); pop.style.display = 'none'; pop.innerHTML = '';
+  const p = P.find(x => x.id === S.sel);
+  if (!p || !proj || !p.vis.length) return;
+  const wrap = $('mapwrap'), sc = wrap.clientWidth / W;
+  pop.innerHTML = '<button class="x" type="button" aria-label="Zavřít" id="px">×</button>' + p.vis.map(t => `<div class="it">
+   <div style="font-weight:500">${esc(t.name)}</div><div>${esc(t.addr)}</div>
+   <div>${esc(t.date)}${t.cd.txt ? ' · <b style="font-weight:500">' + t.cd.txt + '</b>' : ''}</div>
+   ${t.table ? '<div>' + esc(t.table) + '</div>' : ''}
+   ${t.category ? `<div><span class="cat" style="${catStyle(t.category)}">${esc(t.category)}</span></div>` : ''}
+   <div style="color:var(--text-muted)">${esc(t.sources.join(' · '))}</div>
+   ${t.approx ? '<div class="warn">Přibližná poloha: přesná adresa není k dispozici, místo je určené jen podle města.</div>' : ''}
+   <div style="color:var(--text-secondary)">Vzdušně ${fmt(t.air)} km${t.road == null ? '' : ', autem ' + fmt(t.road) + ' km'}</div>
+   <div>${[t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">Odkaz na turnaj</a>` : '', routeLinks(t)].filter(Boolean).join(' · ')}</div></div>`).join('') + '<div class="t" id="pt"></div>';
+  pop.style.display = 'block';
+  const pw = pop.offsetWidth, ph = pop.offsetHeight, cw = wrap.clientWidth, px = p.x * sc, py = p.y * sc;
+  const left = Math.max(4, Math.min(cw - pw - 4, px - pw / 2));
+  let top = py - ph - 16, flip = false;
+  if (top < 4) { top = py + 16; flip = true; }
+  pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  const t = $('pt'); t.style.left = Math.max(10, Math.min(pw - 22, px - left - 6)) + 'px';
+  if (flip) { t.style.top = '-6px'; t.style.borderLeft = t.style.borderTop = '.5px solid var(--border-strong)'; }
+  else { t.style.bottom = '-6px'; t.style.borderRight = t.style.borderBottom = '.5px solid var(--border-strong)'; }
+  $('px').onclick = () => { S.sel = null; render(); };
+}
+async function loadWorld() {
+  if (!MAP_OK) return;
+  try { S.world = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'); mapSig = ''; drawMap(); }
+  catch (e) { $('map').innerHTML = '<p class="mapnote">Mapu se nepodařilo načíst. Seznam turnajů funguje i bez ní.</p>'; document.querySelector('.zoom').hidden = true; }
+}
+if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(drawPins)).observe($('mapwrap'));
+else addEventListener('resize', drawPins);
+
+/* ======================================================================================
+   10. Vykreslení celku
+   ====================================================================================== */
+let renderTimer = 0;
+const scheduleRender = () => { if (!renderTimer) renderTimer = setTimeout(() => { renderTimer = 0; render(); }, 150); };
+function render() {
+  clearTimeout(renderTimer); renderTimer = 0;
+  syncFilters();
+  const L = listOf();
+  $('cnt').textContent = L.length;
+  renderList(L);
+  $('note').textContent = (S.skipped ? S.skipped + ' turnajů se nepodařilo umístit na mapu. ' : '') +
+    'Klikni na kartu nebo bod na mapě pro detail. Kruhy na mapě jsou po 200 km vzdušnou čarou, „~“ značí přibližnou polohu.';
+  drawMap();
+}
+function resetFilters() { Object.assign(S, DEFAULTS); S.sel = null; savePrefs(); render(); }
+
+/* ======================================================================================
+   11. Výchozí bod
+   ====================================================================================== */
+let startBusy = false;
+async function setStart(q) {
+  if (startBusy) return;
+  startBusy = true; $('msg').textContent = '';
+  const b = $('sf').querySelector('button'); b.disabled = true;
+  try {
+    const j = await fetchJSON('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q), 10000);
+    if (!j[0]) { $('msg').textContent = `Místo „${q}“ se nepodařilo najít.`; return; }
+    S.start = { name: q, lat: +j[0].lat, lon: +j[0].lon }; store.set('start', S.start);
+    S.sel = null; resetZoom(); recalc();
+  } catch (e) { $('msg').textContent = 'Hledání místa selhalo, zkus to znovu.'; }
+  finally { startBusy = false; b.disabled = false; }
+}
+
+/* ======================================================================================
+   12. Hráči (žebříček ITSF)
+   ====================================================================================== */
+const PL = { data: null, loading: false, all: false };
+async function loadPlayers() {
+  if (PL.loading) return;
+  PL.loading = true; $('pinfo').textContent = 'Načítám…';
+  try {
+    const d = PL.data = await fetchJSON(fresh('data/players.json'), 15000, { cache: 'no-store' });
+    const cats = Object.keys(d.categories), keep = store.get('pcat');
+    const cur = cats.includes($('pcat').value) ? $('pcat').value : cats.includes(keep) ? keep : cats.includes(d.default) ? d.default : cats[0];
+    $('pcat').innerHTML = cats.map(c => `<option value="${esc(c)}"${c === cur ? ' selected' : ''}>${esc(c)} (${d.categories[c].length})</option>`).join('');
+    const dd = d.updated ? new Date(d.updated).toLocaleDateString('cs-CZ') : '';
+    $('pinfo').textContent = `Země: ${d.country} · sezóna ${d.season}${dd ? ' · aktualizováno ' + dd : ''}`;
+    renderPlayers();
+  } catch (e) {
+    $('pinfo').textContent = 'Data hráčů se nepodařilo načíst.'; $('pbox').innerHTML = '';
+  } finally { PL.loading = false; }
+}
+function renderPlayers() {
+  const d = PL.data; if (!d) return;
+  const c = $('pcat').value; store.set('pcat', c);
+  const q = norm($('pq').value.trim());
+  const rows = (d.categories[c] || []).map((r, i) => ({ o: i + 1, r }));
+  const f0 = q ? rows.filter(x => norm(x.r[1]).includes(q)) : rows;
+  const f = q || PL.all ? f0 : f0.slice(0, 10);
+  $('pbox').innerHTML = f.length
+    ? '<table class="pl"><thead><tr><th class="n">#</th><th>Hráč</th><th class="n">Body</th><th class="n">Turnaje</th><th class="n">Svět</th></tr></thead><tbody>' +
+      f.map(x => `<tr><td class="n">${x.o}</td><td><a href="https://tablesoccer.org/player?id=${encodeURIComponent(x.r[4])}" target="_blank" rel="noopener">${esc(x.r[1])}</a></td><td class="n">${x.r[2]}</td><td class="n">${x.r[3]}</td><td class="n m">${x.r[0]}.</td></tr>`).join('') +
+      '</tbody></table>' + (f0.length > 10 && !q ? `<div style="margin-top:10px"><button type="button" id="pmore">${PL.all ? 'Zobrazit jen prvních 10' : 'Zobrazit všech ' + f0.length}</button></div>` : '')
+    : '<p class="note">Nic nenalezeno.</p>';
+  const pm = $('pmore'); if (pm) pm.onclick = () => { PL.all = !PL.all; renderPlayers(); };
+}
+
+/* ======================================================================================
+   13. Záložky
+   ====================================================================================== */
+function showTab(t, push = true) {
+  const isT = t === 'T';
+  $('vT').hidden = !isT; $('vP').hidden = isT;
+  $('tabT').setAttribute('aria-selected', isT); $('tabP').setAttribute('aria-selected', !isT);
+  if (push) { try { history.replaceState(null, '', isT ? location.pathname + location.search : '#hraci'); } catch (e) { /* file:// */ } }
+  if (!isT && !PL.data) loadPlayers();
+  if (isT) requestAnimationFrame(drawPins);
+}
+$('tabT').onclick = () => showTab('T');
+$('tabP').onclick = () => showTab('P');
+$('tabT').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { showTab('P'); $('tabP').focus(); } });
+$('tabP').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { showTab('T'); $('tabT').focus(); } });
+
+/* ======================================================================================
+   14. Události a start
+   ====================================================================================== */
+$('start').value = S.start.name;
+$('sf').onsubmit = e => { e.preventDefault(); const q = $('start').value.trim(); if (q) setStart(q); };
+$('sort').onchange = e => { S.sort = e.target.value; savePrefs(); render(); };
+$('dsel').onchange = e => { S.max = +e.target.value; S.sel = null; savePrefs(); render(); };
+$('tsel').onchange = e => { S.tbl = e.target.value; savePrefs(); render(); };
+$('csel').onchange = e => { S.cat = e.target.value; S.sel = null; savePrefs(); render(); };
+$('ssel').onchange = e => { S.src = e.target.value; savePrefs(); render(); };
+$('past').onchange = e => { S.past = e.target.checked; savePrefs(); render(); };
+$('reset').onclick = resetFilters;
+$('rf').onclick = async () => {
+  const b = $('rf'); b.disabled = true; b.textContent = 'Obnovuji…';
+  const ok = await Promise.all([loadData(), $('vP').hidden ? 1 : loadPlayers()]).then(r => r[0]);
+  b.textContent = ok ? '✓ Obnoveno' : 'Chyba';
+  setTimeout(() => { b.disabled = false; b.textContent = '↻ Obnovit'; }, 1800);
+};
+$('pcat').onchange = () => { PL.all = false; renderPlayers(); };
+$('pq').oninput = renderPlayers;
+$('prf').onclick = loadPlayers;
+if (MAP_OK) {
+  $('zin').onclick = () => svg.transition().duration(250).call(zoomB.scaleBy, 1.7);
+  $('zout').onclick = () => svg.transition().duration(250).call(zoomB.scaleBy, 1 / 1.7);
+  $('zrs').onclick = () => svg.transition().duration(250).call(zoomB.transform, d3.zoomIdentity);
+}
+// stránka nechaná otevřená přes půlnoc: přepočítat odpočty
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  const t = startOfDay(new Date());
+  if (+t !== +TODAY) { TODAY = t; S.T.forEach(x => { x.cd = countdown(x); }); render(); }
+  if (S.updated) renderMeta();
+});
+
+loadData();
+loadWorld();
+if (location.hash === '#hraci') showTab('P', false);
+})();
+</script>
+</body>
+</html>
