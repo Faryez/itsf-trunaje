@@ -1,127 +1,38 @@
 {
- "updated": "2026-12-01T11:24:56.030669Z",
+ "updated": "2026-12-01T12:14:34Z",
  "logos": {
   "ullrich kicker": "data/logos/ullrich-kicker.png",
   "tornado": "data/logos/tornado.png",
   "leonhart": "data/logos/leonhart.png",
-  "other": "data/logos/other.png"
+  "other": "data/logos/other.png",
+  "rosengart": "data/logos/rosengart.png",
+  "bonzini": "data/logos/bonzini.png",
+  "garlando": "data/logos/garlando.png"
+ },
+ "meta": {
+  "sources": {
+   "ITSF": {
+    "ok": true,
+    "count": 34,
+    "updated": "2026-12-01T12:08:06Z"
+   },
+   "World Foosball Tour": {
+    "ok": true,
+    "count": 10,
+    "updated": "2026-12-01T12:08:10Z"
+   },
+   "P4P": {
+    "ok": true,
+    "count": 4,
+    "updated": "2026-12-01T12:13:04Z"
+   }
+  }
  },
  "tournaments": [
   {
-   "name": "P4P Ullrich Championship 2026 - ITSF 500",
-   "addr": "91555 Feuchtwangen, Germania, 91555, Feuchtwangen, Bavaria, Germany",
-   "date": "6 - 8 Nov",
-   "url": "https://app.tablesoccer.org/p/6PDW56",
-   "table": "Ullrich Kicker",
-   "category": "ITSF 500",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 49.1727504,
-   "lon": 10.2531552,
-   "approx": false
-  },
-  {
-   "name": "INTERNATIONAL MASTER'S TOUR INDIA 2026",
-   "addr": "Bassi Pathana, Punjab, India",
-   "date": "12 - 15 Nov",
-   "url": "https://app.tablesoccer.org/p/6JGQQ6",
-   "table": "",
-   "category": "ITSF 500",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 30.6861187,
-   "lon": 76.40424039999999,
-   "approx": false
-  },
-  {
-   "name": "Alkhaleej",
-   "addr": "32453, Saihat, Eastern Province, Saudi Arabia",
-   "date": "13 - 14 Nov",
-   "url": "https://app.tablesoccer.org/p/6REAM7",
-   "table": "Tornado",
-   "category": "ITSF 500",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 26.4889047,
-   "lon": 50.0282166,
-   "approx": false
-  },
-  {
-   "name": "Amsterdam Open",
-   "addr": "Zuider IJdijk 20, 1095 KN, Amsterdam, Noord-Holland, Netherlands",
-   "date": "14 Nov",
-   "url": "https://app.tablesoccer.org/p/6R3W47",
-   "table": "Leonhart",
-   "category": "ITSF 250",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 52.365312,
-   "lon": 4.9594958,
-   "approx": false
-  },
-  {
-   "name": "NAIROBI OPEN 2026",
-   "addr": "Kamunde Road, Nairobi, Nairobi County, Kenya",
-   "date": "5 Dec",
-   "url": "https://app.tablesoccer.org/p/7DOBYZ",
-   "table": "Other",
-   "category": "ITSF 250",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": -1.2566229,
-   "lon": 36.8802269,
-   "approx": false
-  },
-  {
-   "name": "Nepal Open",
-   "addr": "Swayambhu Circle Road, 44600, Kathmandu, Bagmati Province, Nepal",
-   "date": "11 - 13 Dec",
-   "url": "https://app.tablesoccer.org/p/7DYWJ7",
-   "table": "Other",
-   "category": "ITSF 250",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 27.7173449,
-   "lon": 85.2854413,
-   "approx": false
-  },
-  {
-   "name": "XI Mistrzostwa Krakowa w Futbolu Stołowym 2026",
-   "addr": "Osiedle Zielone 9, 31-968, Kraków, Województwo małopolskie, Poland",
-   "date": "11 - 13 Dec",
-   "url": "https://app.tablesoccer.org/p/6AKR2Z",
-   "table": "Leonhart",
-   "category": "ITSF 250",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 50.0799151,
-   "lon": 20.0440105,
-   "approx": false
-  },
-  {
-   "name": "PTSF National Cup 26",
-   "addr": "Rua São Domingos 205, 1675-253, Pontinha, Lisboa, Portugal",
-   "date": "19 - 20 Dec",
-   "url": "https://app.tablesoccer.org/p/Z8NRQ7",
-   "table": "Other",
-   "category": "ITSF 250",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 38.7889767,
-   "lon": -9.2223739,
-   "approx": false
-  },
-  {
    "name": "WFT International Championships of Foosball",
    "addr": "Stage 3, Lilienthalgasse 6, 1030 Vienna, Austria",
+   "city": "Wien",
    "date": "25 - 29 Nov 2026",
    "url": "https://worldfoosballtour.com/pages/wft-international-championships-2026",
    "table": "Tornado",
@@ -131,11 +42,14 @@
    ],
    "lat": 48.1803091,
    "lon": 16.3951959,
-   "approx": false
+   "approx": false,
+   "start": "2026-11-25",
+   "end": "2026-11-29"
   },
   {
    "name": "North Carolina State Championship",
    "addr": "Asheville, NC, USA",
+   "city": "Asheville",
    "date": "26 - 29 Nov 2026",
    "url": "https://worldfoosballtour.com/pages/2026-north-carolina-state-championships",
    "table": "Tornado",
@@ -145,11 +59,14 @@
    ],
    "lat": 35.595363,
    "lon": -82.5508407,
-   "approx": true
+   "approx": true,
+   "start": "2026-11-26",
+   "end": "2026-11-29"
   },
   {
    "name": "Louisiana State Championship",
    "addr": "New Orleans, LA, USA",
+   "city": "New Orleans",
    "date": "3 - 6 Dec 2026",
    "url": "https://worldfoosballtour.com/pages/2026-louisiana-state",
    "table": "Tornado",
@@ -159,109 +76,99 @@
    ],
    "lat": 29.9574657,
    "lon": -90.0629493,
-   "approx": true
+   "approx": true,
+   "start": "2026-12-03",
+   "end": "2026-12-06"
   },
   {
-   "name": "WFT Tour Kick-Off 2027",
-   "addr": "Nashville, TN, USA",
-   "date": "4 - 7 Feb 2027",
-   "url": "https://worldfoosballtour.com/pages/wft-tournament-schedule",
-   "table": "Tornado",
-   "category": "",
+   "name": "NAIROBI OPEN 2026",
+   "addr": "Kamunde Road, Nairobi, Nairobi County, Kenya",
+   "city": "Nairobi",
+   "date": "5 Dec 2026",
+   "url": "https://app.tablesoccer.org/p/7DOBYZ",
+   "table": "Other",
+   "category": "ITSF 250",
    "sources": [
-    "World Foosball Tour"
+    "ITSF"
    ],
-   "lat": 36.1622767,
-   "lon": -86.7742984,
-   "approx": true
+   "lat": -1.2566229,
+   "lon": 36.8802269,
+   "approx": false,
+   "start": "2026-12-05",
+   "end": "2026-12-05"
   },
   {
-   "name": "South Dakota State Championship",
-   "addr": "Flandreau, SD, USA",
-   "date": "26 - 28 Feb 2027",
-   "url": "https://worldfoosballtour.com/pages/south-dakota-2027",
-   "table": "Tornado",
-   "category": "",
+   "name": "Nepal Open",
+   "addr": "Swayambhu Circle Road, 44600, Kathmandu, Bagmati Province, Nepal",
+   "city": "काठमाडौँ महानगरपालिका",
+   "date": "11 - 13 Dec 2026",
+   "url": "https://app.tablesoccer.org/p/7DYWJ7",
+   "table": "Other",
+   "category": "ITSF 250",
    "sources": [
-    "World Foosball Tour"
+    "ITSF"
    ],
-   "lat": 44.049416,
-   "lon": -96.595324,
-   "approx": true
+   "lat": 27.7173449,
+   "lon": 85.2854413,
+   "approx": false,
+   "start": "2026-12-11",
+   "end": "2026-12-13"
   },
   {
-   "name": "Wisconsin State Championship",
-   "addr": "Appleton, WI, USA",
-   "date": "18 - 21 Mar 2027",
-   "url": "https://worldfoosballtour.com/pages/wft-tournament-schedule",
-   "table": "Tornado",
-   "category": "",
+   "name": "XI Mistrzostwa Krakowa w Futbolu Stołowym 2026",
+   "addr": "Osiedle Zielone 9, 31-968, Kraków, Województwo małopolskie, Poland",
+   "city": "Kraków",
+   "date": "11 - 13 Dec 2026",
+   "url": "https://app.tablesoccer.org/p/6AKR2Z",
+   "table": "Leonhart",
+   "category": "ITSF 250",
    "sources": [
-    "World Foosball Tour"
+    "ITSF"
    ],
-   "lat": 44.2613967,
-   "lon": -88.4069744,
-   "approx": true
+   "lat": 50.0799151,
+   "lon": 20.0440105,
+   "approx": false,
+   "start": "2026-12-11",
+   "end": "2026-12-13"
   },
   {
-   "name": "WFT Hall Of Fame Classic 2027",
-   "addr": "Las Vegas, NV, USA",
-   "date": "7 - 11 Apr 2027",
-   "url": "https://worldfoosballtour.com/pages/wft-tournament-schedule",
-   "table": "Tornado",
-   "category": "",
+   "name": "PTSF National Cup 26",
+   "addr": "Rua São Domingos 205, 1675-253, Pontinha, Lisboa, Portugal",
+   "city": "Odivelas",
+   "date": "19 - 20 Dec 2026",
+   "url": "https://app.tablesoccer.org/p/Z8NRQ7",
+   "table": "Other",
+   "category": "ITSF 250",
    "sources": [
-    "World Foosball Tour"
+    "ITSF"
    ],
-   "lat": 36.1674263,
-   "lon": -115.1484131,
-   "approx": true
+   "lat": 38.7889767,
+   "lon": -9.2223739,
+   "approx": false,
+   "start": "2026-12-19",
+   "end": "2026-12-20"
   },
   {
-   "name": "Illinois State Championship",
-   "addr": "Hoffman Estates, IL, USA",
-   "date": "22 - 25 Apr 2027",
-   "url": "https://worldfoosballtour.com/pages/wft-tournament-schedule",
-   "table": "Tornado",
-   "category": "",
+   "name": "5. Pielachtal Leonhart Masters",
+   "addr": "Schulgasse 8, 3204, Kirchberg an der Pielach, Lower Austria, Austria",
+   "city": "Kirchberg an der Pielach",
+   "date": "8 - 10 Jan 2027",
+   "url": "https://app.tablesoccer.org/p/6EO3MZ",
+   "table": "Leonhart",
+   "category": "ITSF 500",
    "sources": [
-    "World Foosball Tour"
+    "ITSF"
    ],
-   "lat": 42.0427256,
-   "lon": -88.0792782,
-   "approx": true
-  },
-  {
-   "name": "Mississippi State Championship",
-   "addr": "Pearl, MS, USA",
-   "date": "23 - 25 Jul 2027",
-   "url": "https://worldfoosballtour.com/pages/wft-tournament-schedule",
-   "table": "Tornado",
-   "category": "",
-   "sources": [
-    "World Foosball Tour"
-   ],
-   "lat": 32.2735792,
-   "lon": -90.127881,
-   "approx": true
-  },
-  {
-   "name": "Ohio State Championship",
-   "addr": "Columbus, OH, USA",
-   "date": "29 Jul - 1 Aug 2027",
-   "url": "https://worldfoosballtour.com/pages/wft-tournament-schedule",
-   "table": "Tornado",
-   "category": "",
-   "sources": [
-    "World Foosball Tour"
-   ],
-   "lat": 39.9622601,
-   "lon": -83.0007065,
-   "approx": true
+   "lat": 48.026192,
+   "lon": 15.432161,
+   "approx": false,
+   "start": "2027-01-08",
+   "end": "2027-01-10"
   },
   {
    "name": "Heilige drei Könige Turnier - Allgäu Open",
    "addr": "Ottobeuren",
+   "city": "Ottobeuren",
    "date": "9 - 10 Jan 2027",
    "url": "https://www.players4players.de/en/tournaments",
    "table": "",
@@ -271,11 +178,286 @@
    ],
    "lat": 47.9417348,
    "lon": 10.2999793,
-   "approx": true
+   "approx": true,
+   "start": "2027-01-09",
+   "end": "2027-01-10"
+  },
+  {
+   "name": "FUS Regional Championships of NITRA 2026/27 (ITSF 500)",
+   "addr": "Nitrianska 24, 927 05, Šaľa, Nitriansky kraj, Slovakia",
+   "city": "Šaľa",
+   "date": "15 - 17 Jan 2027",
+   "url": "https://app.tablesoccer.org/p/Z8RGX6",
+   "table": "Rosengart",
+   "category": "ITSF 500",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 48.16696109999999,
+   "lon": 17.8924814,
+   "approx": false,
+   "start": "2027-01-15",
+   "end": "2027-01-17"
+  },
+  {
+   "name": "III Adamus Cup - Memoriał Adama Chybińskiego",
+   "addr": "Leśna 3, 87-103, Brzoza, Województwo kujawsko-pomorskie, Poland",
+   "city": "Brzoza",
+   "date": "15 - 17 Jan 2027",
+   "url": "https://app.tablesoccer.org/p/ZOE536",
+   "table": "Leonhart",
+   "category": "ITSF 250",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 52.9697369,
+   "lon": 18.679643,
+   "approx": false,
+   "start": "2027-01-15",
+   "end": "2027-01-17"
+  },
+  {
+   "name": "3e Open National d'Ancenis (ITSF 250)",
+   "addr": "Boulevard De Kirkham, 44150, Ancenis-Saint-Géréon, Ancenis-Saint-Géréon, France",
+   "city": "Ancenis-Saint-Géréon",
+   "date": "16 - 17 Jan 2027",
+   "url": "https://app.tablesoccer.org/p/Z8RL46",
+   "table": "Bonzini",
+   "category": "ITSF 250",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 47.3635221,
+   "lon": -1.1846734,
+   "approx": false,
+   "start": "2027-01-16",
+   "end": "2027-01-17"
+  },
+  {
+   "name": "2027 Leonhart Canadian Championships",
+   "addr": "Rue de Marseille 6805, H1N 1M6, Montréal, Québec, Canada",
+   "city": "Montréal",
+   "date": "22 - 25 Jan 2027",
+   "url": "https://app.tablesoccer.org/p/7KE847",
+   "table": "Leonhart",
+   "category": "ITSF 500",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 45.5834829,
+   "lon": -73.5385636,
+   "approx": false,
+   "start": "2027-01-22",
+   "end": "2027-01-25"
+  },
+  {
+   "name": "Waterloo Foosball Masters II",
+   "addr": "The Sidings 01, SE1 7BH, London, United Kingdom",
+   "city": "Greater London",
+   "date": "22 - 24 Jan 2027",
+   "url": "https://app.tablesoccer.org/p/7LVDR6",
+   "table": "Tornado",
+   "category": "ITSF 500",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 51.5022967,
+   "lon": -0.115372,
+   "approx": false,
+   "start": "2027-01-22",
+   "end": "2027-01-24"
+  },
+  {
+   "name": "KARNATAKA FOOSBALL CUP 2027",
+   "addr": "Bengaluru, Karnataka, India",
+   "city": "Bengaluru",
+   "date": "30 - 31 Jan 2027",
+   "url": "https://app.tablesoccer.org/p/7GYP47",
+   "table": "",
+   "category": "ITSF 250",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 12.9628957,
+   "lon": 77.57754,
+   "approx": false,
+   "start": "2027-01-30",
+   "end": "2027-01-31"
+  },
+  {
+   "name": "OPEN Quinta da Aniza",
+   "addr": "Rua A - Quinta da Aniza - Fase 2 118, 2855-305, Corroios, Setúbal, Portugal",
+   "city": "Seixal",
+   "date": "30 - 31 Jan 2027",
+   "url": "https://app.tablesoccer.org/p/ZX33Q6",
+   "table": "",
+   "category": "ITSF 250",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 38.61701559999999,
+   "lon": -9.1605117,
+   "approx": false,
+   "start": "2027-01-30",
+   "end": "2027-01-31"
+  },
+  {
+   "name": "WFT Tour Kick-Off 2027",
+   "addr": "Nashville, TN, USA",
+   "city": "Nashville",
+   "date": "4 - 7 Feb 2027",
+   "url": "https://worldfoosballtour.com/pages/wft-tournament-schedule",
+   "table": "Tornado",
+   "category": "",
+   "sources": [
+    "World Foosball Tour"
+   ],
+   "lat": 36.1622767,
+   "lon": -86.7742984,
+   "approx": true,
+   "start": "2027-02-04",
+   "end": "2027-02-07"
+  },
+  {
+   "name": "FUS ROSENGART OPEN 2027 (ITSF 750)",
+   "addr": "Bajkalská 2j, 831 04, Bratislavský kraj, Slovakia",
+   "city": "Bratislava",
+   "date": "12 - 14 Feb 2027",
+   "url": "https://app.tablesoccer.org/p/692JY7",
+   "table": "Rosengart",
+   "category": "ITSF 750",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 48.1633137,
+   "lon": 17.138418,
+   "approx": false,
+   "start": "2027-02-12",
+   "end": "2027-02-14"
+  },
+  {
+   "name": "STS Luzern - Jahreseröffnungsturnier 2027",
+   "addr": "Chärnsmatt 5, 6023, Rothenburg, Lucerne, Switzerland",
+   "city": "Rothenburg",
+   "date": "13 - 14 Feb 2027",
+   "url": "https://app.tablesoccer.org/p/6PG3O6",
+   "table": "Leonhart",
+   "category": "ITSF 500",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 47.10086,
+   "lon": 8.271919,
+   "approx": false,
+   "start": "2027-02-13",
+   "end": "2027-02-14"
+  },
+  {
+   "name": "South Dakota State Championship",
+   "addr": "Flandreau, SD, USA",
+   "city": "Flandreau",
+   "date": "26 - 28 Feb 2027",
+   "url": "https://worldfoosballtour.com/pages/south-dakota-2027",
+   "table": "Tornado",
+   "category": "",
+   "sources": [
+    "World Foosball Tour"
+   ],
+   "lat": 44.049416,
+   "lon": -96.595324,
+   "approx": true,
+   "start": "2027-02-26",
+   "end": "2027-02-28"
+  },
+  {
+   "name": "19e Open National de Hoenheim (ITSF 500)",
+   "addr": "Rue Du Stade 1, 67800, Hœnheim, Hœnheim, France",
+   "city": "Hœnheim",
+   "date": "27 - 28 Feb 2027",
+   "url": "https://app.tablesoccer.org/p/ZXRWKZ",
+   "table": "Bonzini",
+   "category": "ITSF 500",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 48.624035,
+   "lon": 7.763612,
+   "approx": false,
+   "start": "2027-02-27",
+   "end": "2027-02-28"
+  },
+  {
+   "name": "2027 Canadian Multitable Championships",
+   "addr": "Fallsview Boulevard 6039, L2G 3V6, Niagara Falls, Ontario, Canada",
+   "city": "Niagara Falls",
+   "date": "11 - 14 Mar 2027",
+   "url": "https://app.tablesoccer.org/p/6P38GZ",
+   "table": "",
+   "category": "ITSF 750",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 43.0872623,
+   "lon": -79.0840999,
+   "approx": false,
+   "start": "2027-03-11",
+   "end": "2027-03-14"
+  },
+  {
+   "name": "ITSF World Champions League Finals 2027",
+   "addr": "Calle del Actor Luis Prendes 4, 03502, Benidorm, Spain",
+   "city": "Benidorm",
+   "date": "12 - 14 Mar 2027",
+   "url": "https://app.tablesoccer.org/p/69XGJZ",
+   "table": "",
+   "category": "World Champions League",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 38.531565,
+   "lon": -0.1638369,
+   "approx": false,
+   "start": "2027-03-12",
+   "end": "2027-03-14"
+  },
+  {
+   "name": "Wisconsin State Championship",
+   "addr": "Appleton, WI, USA",
+   "city": "Appleton",
+   "date": "18 - 21 Mar 2027",
+   "url": "https://worldfoosballtour.com/pages/wft-tournament-schedule",
+   "table": "Tornado",
+   "category": "",
+   "sources": [
+    "World Foosball Tour"
+   ],
+   "lat": 44.2613967,
+   "lon": -88.4069744,
+   "approx": true,
+   "start": "2027-03-18",
+   "end": "2027-03-21"
+  },
+  {
+   "name": "FUS Central Slovak Championships 2026/27 (ITSF 250)",
+   "addr": "Kapitulská 12, 974 01, Banskobystrický kraj, Slovakia",
+   "city": "Banská Bystrica",
+   "date": "19 - 21 Mar 2027",
+   "url": "https://app.tablesoccer.org/p/ZXRXBZ",
+   "table": "Rosengart",
+   "category": "ITSF 250",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 48.7347568,
+   "lon": 19.1472694,
+   "approx": false,
+   "start": "2027-03-19",
+   "end": "2027-03-21"
   },
   {
    "name": "P4P Frankfurt Open",
    "addr": "Frankfurt",
+   "city": "Frankfurt am Main",
    "date": "27 - 28 Mar 2027",
    "url": "https://www.players4players.de/en/tournaments",
    "table": "",
@@ -285,11 +467,184 @@
    ],
    "lat": 50.1106444,
    "lon": 8.6820917,
-   "approx": true
+   "approx": true,
+   "start": "2027-03-27",
+   "end": "2027-03-28"
+  },
+  {
+   "name": "FUS SLOVAK LEONHART MASTERS 2027",
+   "addr": "Jiráskova, 851 01, Bratislava, Bratislavský kraj, Slovakia",
+   "city": "Bratislava",
+   "date": "2 - 4 Apr 2027",
+   "url": "https://app.tablesoccer.org/p/6A8M36",
+   "table": "Leonhart",
+   "category": "ITSF 500",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 48.1148251,
+   "lon": 17.1020304,
+   "approx": false,
+   "start": "2027-04-02",
+   "end": "2027-04-04"
+  },
+  {
+   "name": "WFT Hall Of Fame Classic 2027",
+   "addr": "Las Vegas, NV, USA",
+   "city": "Las Vegas",
+   "date": "7 - 11 Apr 2027",
+   "url": "https://worldfoosballtour.com/pages/wft-tournament-schedule",
+   "table": "Tornado",
+   "category": "",
+   "sources": [
+    "World Foosball Tour"
+   ],
+   "lat": 36.1674263,
+   "lon": -115.1484131,
+   "approx": true,
+   "start": "2027-04-07",
+   "end": "2027-04-11"
+  },
+  {
+   "name": "1er Open National de Nouvoitou (ITSF 250)",
+   "addr": "Promenade Henri Verger, 35410, Nouvoitou, Brittany, France",
+   "city": "Nouvoitou",
+   "date": "17 - 18 Apr 2027",
+   "url": "https://app.tablesoccer.org/p/6A8A36",
+   "table": "Bonzini",
+   "category": "ITSF 250",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 48.041936,
+   "lon": -1.556261,
+   "approx": false,
+   "start": "2027-04-17",
+   "end": "2027-04-18"
+  },
+  {
+   "name": "Illinois State Championship",
+   "addr": "Hoffman Estates, IL, USA",
+   "city": "Hoffman Estates",
+   "date": "22 - 25 Apr 2027",
+   "url": "https://worldfoosballtour.com/pages/wft-tournament-schedule",
+   "table": "Tornado",
+   "category": "",
+   "sources": [
+    "World Foosball Tour"
+   ],
+   "lat": 42.0427256,
+   "lon": -88.0792782,
+   "approx": true,
+   "start": "2027-04-22",
+   "end": "2027-04-25"
+  },
+  {
+   "name": "FUS Regional Championships of BRATISLAVA 2026/27 (ITSF 250)",
+   "addr": "Jiráskova, 851 01, Bratislava, Bratislavský kraj, Slovakia",
+   "city": "Bratislava",
+   "date": "23 - 25 Apr 2027",
+   "url": "https://app.tablesoccer.org/p/6A8EB6",
+   "table": "Rosengart",
+   "category": "ITSF 250",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 48.1148251,
+   "lon": 17.1020304,
+   "approx": false,
+   "start": "2027-04-23",
+   "end": "2027-04-25"
+  },
+  {
+   "name": "London Masters IV",
+   "addr": "Priestley Way 1, E17 6AL, London, United Kingdom",
+   "city": "Greater London",
+   "date": "23 - 25 Apr 2027",
+   "url": "https://app.tablesoccer.org/p/7LVV96",
+   "table": "Tornado",
+   "category": "ITSF 500",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 51.5908551,
+   "lon": -0.0413181,
+   "approx": false,
+   "start": "2027-04-23",
+   "end": "2027-04-25"
+  },
+  {
+   "name": "Pielachtal Multitable Spring Cup",
+   "addr": "Schwerbach 4, 3204, Kirchberg an der Pielach, Niederösterreich, Austria",
+   "city": "Kirchberg an der Pielach",
+   "date": "24 - 25 Apr 2027",
+   "url": "https://app.tablesoccer.org/p/62NWOZ",
+   "table": "",
+   "category": "ITSF 250",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 48.0221338,
+   "lon": 15.3997012,
+   "approx": false,
+   "start": "2027-04-24",
+   "end": "2027-04-25"
+  },
+  {
+   "name": "STS27 - Seetal Open - ITSF 500 - Apr.",
+   "addr": "Dorfstrasse 19, 5723, Teufenthal, Aargau, Switzerland",
+   "city": "Teufenthal",
+   "date": "24 - 25 Apr 2027",
+   "url": "https://app.tablesoccer.org/p/ZB8336",
+   "table": "Leonhart",
+   "category": "ITSF 500",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 47.3286288,
+   "lon": 8.119615399999999,
+   "approx": false,
+   "start": "2027-04-24",
+   "end": "2027-04-25"
+  },
+  {
+   "name": "Foosland Masters 2027 Zamarski",
+   "addr": "43-419, Zamarski, Silesian Voivodeship, Poland",
+   "city": "Zamarski",
+   "date": "7 - 9 May 2027",
+   "url": "https://app.tablesoccer.org/p/ZWL5E7",
+   "table": "Rosengart",
+   "category": "ITSF 500",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 49.7820227,
+   "lon": 18.670901,
+   "approx": false,
+   "start": "2027-05-07",
+   "end": "2027-05-09"
+  },
+  {
+   "name": "FUS Slovak Rosengart Championships 2027 (ITSF 500)",
+   "addr": "Jantárová 1, 851 10, Bratislava, Bratislavský kraj, Slovakia",
+   "city": "Bratislava",
+   "date": "21 - 23 May 2027",
+   "url": "https://app.tablesoccer.org/p/ZVKRJ7",
+   "table": "Rosengart",
+   "category": "ITSF 500",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 48.0647725,
+   "lon": 17.1129381,
+   "approx": false,
+   "start": "2027-05-21",
+   "end": "2027-05-23"
   },
   {
    "name": "P4P Sulzbach Open",
    "addr": "Gaggenau-Sulzbach",
+   "city": "Gaggenau",
    "date": "26 - 27 Jun 2027",
    "url": "https://www.players4players.de/en/tournaments",
    "table": "",
@@ -299,11 +654,82 @@
    ],
    "lat": 48.8070359,
    "lon": 8.3612857,
-   "approx": true
+   "approx": true,
+   "start": "2027-06-26",
+   "end": "2027-06-27"
+  },
+  {
+   "name": "Open Malinówka Game 2027",
+   "addr": "19-300, Ełk, Poland",
+   "city": "Ełk",
+   "date": "9 - 11 Jul 2027",
+   "url": "https://app.tablesoccer.org/p/ZXRM2Z",
+   "table": "Leonhart",
+   "category": "ITSF 250",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 53.8247016,
+   "lon": 22.3485985,
+   "approx": false,
+   "start": "2027-07-09",
+   "end": "2027-07-11"
+  },
+  {
+   "name": "Mississippi State Championship",
+   "addr": "Pearl, MS, USA",
+   "city": "Pearl",
+   "date": "23 - 25 Jul 2027",
+   "url": "https://worldfoosballtour.com/pages/wft-tournament-schedule",
+   "table": "Tornado",
+   "category": "",
+   "sources": [
+    "World Foosball Tour"
+   ],
+   "lat": 32.2735792,
+   "lon": -90.127881,
+   "approx": true,
+   "start": "2027-07-23",
+   "end": "2027-07-25"
+  },
+  {
+   "name": "Ohio State Championship",
+   "addr": "Columbus, OH, USA",
+   "city": "Columbus",
+   "date": "29 Jul - 1 Aug 2027",
+   "url": "https://worldfoosballtour.com/pages/wft-tournament-schedule",
+   "table": "Tornado",
+   "category": "",
+   "sources": [
+    "World Foosball Tour"
+   ],
+   "lat": 39.9622601,
+   "lon": -83.0007065,
+   "approx": true,
+   "start": "2027-07-29",
+   "end": "2027-08-01"
+  },
+  {
+   "name": "World Series Garlando 2027 Cieszyn",
+   "addr": "Sportowa 1, 43-400, Cieszyn, Poland",
+   "city": "Cieszyn",
+   "date": "15 - 19 Sep 2027",
+   "url": "https://app.tablesoccer.org/p/Z5848Z",
+   "table": "Garlando",
+   "category": "World Series",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 49.752078,
+   "lon": 18.622973,
+   "approx": false,
+   "start": "2027-09-15",
+   "end": "2027-09-19"
   },
   {
    "name": "Swiss Open",
    "addr": "Zürich, Uitikon",
+   "city": "Uitikon",
    "date": "25 - 26 Sep 2027",
    "url": "https://www.players4players.de/en/tournaments",
    "table": "",
@@ -313,7 +739,43 @@
    ],
    "lat": 47.3705756,
    "lon": 8.4530961,
-   "approx": true
+   "approx": true,
+   "start": "2027-09-25",
+   "end": "2027-09-26"
+  },
+  {
+   "name": "22 years TFC-Pielachtal Birthday Cup",
+   "addr": "Schwerbach 4, 3204, Kirchberg an der Pielach, Niederösterreich, Austria",
+   "city": "Kirchberg an der Pielach",
+   "date": "16 - 17 Oct 2027",
+   "url": "https://app.tablesoccer.org/p/ZMPBGZ",
+   "table": "",
+   "category": "ITSF 250",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 48.0221338,
+   "lon": 15.3997012,
+   "approx": false,
+   "start": "2027-10-16",
+   "end": "2027-10-17"
+  },
+  {
+   "name": "America's Cup 2027",
+   "addr": "Avenue Gilles-Villeneuve, G9A 5K8, Trois-Rivières, Québec, Canada",
+   "city": "Trois-Rivières",
+   "date": "11 - 14 Nov 2027",
+   "url": "https://app.tablesoccer.org/p/ZWLWY7",
+   "table": "",
+   "category": "Americas Cup",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 46.3474086,
+   "lon": -72.5596292,
+   "approx": false,
+   "start": "2027-11-11",
+   "end": "2027-11-14"
   }
  ]
 }
