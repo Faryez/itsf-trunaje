@@ -1,16 +1,27 @@
 name: Update tournaments
+
 on:
   schedule:
-    - cron: "0 5 * * 1"
+    # 01:13 (zima) / 02:13 (leto) prazsky cas; mimo celou hodinu, kdy GitHub plánované běhy často zdržuje nebo zahazuje
+    - cron: "13 0 * * *"
   workflow_dispatch:
+
 permissions:
   contents: write
+
+concurrency:
+  group: update-tournaments
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      RANK_COUNTRY: CZ   # zeme zebricku hracu (ISO-2), napr. SK, DE, PL
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install playwright pycountry beautifulsoup4 pypdf
@@ -21,5 +32,6 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add data
-          git diff --cached --quiet || git commit -m "Update tournaments"
+          git diff --cached --quiet || git commit -m "Update data $(date -u +%F)"
+          git pull --rebase
           git push
