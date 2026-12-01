@@ -63,6 +63,8 @@ SOURCE_ORDER = (S_ITSF, S_WFT, S_P4P)  # poradi = priorita pri konfliktu
 
 BRANDS = ["rosengart", "leonhart", "garlando", "tornado", "ullrich", "bonzini", "roberto"]
 RANK_DEFAULT_CATEGORY = "Open Doubles"
+# kategorie zebricku, ktere se stahuji (poradi = poradi na webu); dalsi pridej sem
+RANK_CATEGORIES = ("Open Doubles", "Open Singles", "Women Doubles", "Women Singles")
 KEEP_PAST_DAYS = 7  # skoncene turnaje starsi nez tento pocet dni se z dat odstrani
 
 MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -735,7 +737,11 @@ def scrape_rankings(ctx, country: str) -> dict:
     page.evaluate(RANK_JS)
     if not page.evaluate("c => window.__rk.setCountry(c)", country):
         raise RuntimeError(f"zebricek: zeme nenalezena: {country}")
-    cats = page.evaluate("() => window.__rk.cats()")
+    available = page.evaluate("() => window.__rk.cats()")
+    cats = [c for c in RANK_CATEGORIES if c in available]
+    for c in RANK_CATEGORIES:
+        if c not in available:
+            warn(f"Zebricek: kategorie {c} na strance neni")
     season = page.evaluate("() => { const s=[...document.querySelectorAll('select')].find(s=>s.id==='year'); return s ? s.options[s.selectedIndex].text : '' }")
     out: dict[str, list] = {}
     for cat in cats:
