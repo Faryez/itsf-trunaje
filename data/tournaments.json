@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T12:16:41Z",
+ "updated": "2026-12-02T21:34:59Z",
  "logos": {
   "ullrich kicker": "data/logos/ullrich-kicker.png",
   "tornado": "data/logos/tornado.png",
@@ -13,18 +13,18 @@
   "sources": {
    "ITSF": {
     "ok": true,
-    "count": 34,
-    "updated": "2026-12-01T12:16:13Z"
+    "count": 35,
+    "updated": "2026-12-02T21:34:29Z"
    },
    "World Foosball Tour": {
     "ok": true,
     "count": 10,
-    "updated": "2026-12-01T12:16:18Z"
+    "updated": "2026-12-02T21:34:34Z"
    },
    "P4P": {
     "ok": true,
     "count": 4,
-    "updated": "2026-12-01T12:16:41Z"
+    "updated": "2026-12-02T21:34:57Z"
    }
   }
  },
@@ -147,6 +147,23 @@
    "approx": false,
    "start": "2026-12-19",
    "end": "2026-12-20"
+  },
+  {
+   "name": "ITSF 250 Youth Hildesheim",
+   "addr": "Schirrmannweg 4, 31139, Hildesheim, Lower Saxony, Germany",
+   "city": "Hildesheim",
+   "date": "1 Jan 2027",
+   "url": "https://app.tablesoccer.org/p/ZM9OL7",
+   "table": "Leonhart",
+   "category": "ITSF 250",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 52.145927,
+   "lon": 9.909548,
+   "approx": false,
+   "start": "2027-01-01",
+   "end": "2027-01-01"
   },
   {
    "name": "5. Pielachtal Leonhart Masters",
