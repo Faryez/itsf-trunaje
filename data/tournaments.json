@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T21:34:59Z",
+ "updated": "2026-12-04T01:15:38Z",
  "logos": {
   "ullrich kicker": "data/logos/ullrich-kicker.png",
   "tornado": "data/logos/tornado.png",
@@ -14,17 +14,17 @@
    "ITSF": {
     "ok": true,
     "count": 35,
-    "updated": "2026-12-02T21:34:29Z"
+    "updated": "2026-12-04T01:15:08Z"
    },
    "World Foosball Tour": {
     "ok": true,
     "count": 10,
-    "updated": "2026-12-02T21:34:34Z"
+    "updated": "2026-12-04T01:15:12Z"
    },
    "P4P": {
     "ok": true,
     "count": 4,
-    "updated": "2026-12-02T21:34:57Z"
+    "updated": "2026-12-04T01:15:38Z"
    }
   }
  },
