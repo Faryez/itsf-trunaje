@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T01:15:38Z",
+ "updated": "2026-12-05T07:39:14Z",
  "logos": {
   "ullrich kicker": "data/logos/ullrich-kicker.png",
   "tornado": "data/logos/tornado.png",
@@ -13,18 +13,18 @@
   "sources": {
    "ITSF": {
     "ok": true,
-    "count": 35,
-    "updated": "2026-12-04T01:15:08Z"
+    "count": 36,
+    "updated": "2026-12-05T07:38:42Z"
    },
    "World Foosball Tour": {
     "ok": true,
     "count": 10,
-    "updated": "2026-12-04T01:15:12Z"
+    "updated": "2026-12-05T07:38:46Z"
    },
    "P4P": {
     "ok": true,
     "count": 4,
-    "updated": "2026-12-04T01:15:38Z"
+    "updated": "2026-12-05T07:39:12Z"
    }
   }
  },
@@ -759,6 +759,23 @@
    "approx": true,
    "start": "2027-09-25",
    "end": "2027-09-26"
+  },
+  {
+   "name": "World Series Leonhart 2027",
+   "addr": "Hermann-Neuberger-Straße 4, 66123, Saarbrücken, Germany",
+   "city": "Saarbrücken",
+   "date": "30 Sep - 3 Oct 2027",
+   "url": "https://app.tablesoccer.org/p/ZOE4A6",
+   "table": "Leonhart",
+   "category": "World Series",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 49.2502568,
+   "lon": 7.0347654,
+   "approx": false,
+   "start": "2027-09-30",
+   "end": "2027-10-03"
   },
   {
    "name": "22 years TFC-Pielachtal Birthday Cup",
