@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T07:26:00Z",
+ "updated": "2026-12-07T08:00:14Z",
  "logos": {
   "ullrich kicker": "data/logos/ullrich-kicker.png",
   "tornado": "data/logos/tornado.png",
@@ -14,55 +14,21 @@
    "ITSF": {
     "ok": true,
     "count": 36,
-    "updated": "2026-12-06T07:25:27Z"
+    "updated": "2026-12-07T07:59:43Z"
    },
    "World Foosball Tour": {
     "ok": true,
     "count": 10,
-    "updated": "2026-12-06T07:25:31Z"
+    "updated": "2026-12-07T07:59:47Z"
    },
    "P4P": {
     "ok": true,
     "count": 4,
-    "updated": "2026-12-06T07:26:00Z"
+    "updated": "2026-12-07T08:00:14Z"
    }
   }
  },
  "tournaments": [
-  {
-   "name": "WFT International Championships of Foosball",
-   "addr": "Stage 3, Lilienthalgasse 6, 1030 Vienna, Austria",
-   "city": "Wien",
-   "date": "25 - 29 Nov 2026",
-   "url": "https://worldfoosballtour.com/pages/wft-international-championships-2026",
-   "table": "Tornado",
-   "category": "",
-   "sources": [
-    "World Foosball Tour"
-   ],
-   "lat": 48.1803091,
-   "lon": 16.3951959,
-   "approx": false,
-   "start": "2026-11-25",
-   "end": "2026-11-29"
-  },
-  {
-   "name": "North Carolina State Championship",
-   "addr": "Asheville, NC, USA",
-   "city": "Asheville",
-   "date": "26 - 29 Nov 2026",
-   "url": "https://worldfoosballtour.com/pages/2026-north-carolina-state-championships",
-   "table": "Tornado",
-   "category": "",
-   "sources": [
-    "World Foosball Tour"
-   ],
-   "lat": 35.595363,
-   "lon": -82.5508407,
-   "approx": true,
-   "start": "2026-11-26",
-   "end": "2026-11-29"
-  },
   {
    "name": "Louisiana State Championship",
    "addr": "New Orleans, LA, USA",
