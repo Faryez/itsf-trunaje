@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T11:13:07Z",
+ "updated": "2026-12-10T14:23:57Z",
  "logos": {
   "other": "data/logos/other.png",
   "leonhart": "data/logos/leonhart.png",
@@ -12,18 +12,18 @@
   "sources": {
    "ITSF": {
     "ok": true,
-    "count": 35,
-    "updated": "2026-12-09T11:12:34Z"
+    "count": 36,
+    "updated": "2026-12-10T14:23:22Z"
    },
    "World Foosball Tour": {
     "ok": true,
     "count": 7,
-    "updated": "2026-12-09T11:12:37Z"
+    "updated": "2026-12-10T14:23:27Z"
    },
    "P4P": {
     "ok": true,
     "count": 4,
-    "updated": "2026-12-09T11:13:04Z"
+    "updated": "2026-12-10T14:23:55Z"
    }
   }
  },
@@ -271,7 +271,7 @@
    "addr": "Nashville, TN, USA",
    "city": "Nashville",
    "date": "4 - 7 Feb 2027",
-   "url": "https://worldfoosballtour.com/pages/wft-tournament-schedule",
+   "url": "https://worldfoosballtour.com/pages/tko-2027-info",
    "table": "Tornado",
    "category": "",
    "sources": [
@@ -401,6 +401,23 @@
    "approx": false,
    "start": "2027-03-12",
    "end": "2027-03-14"
+  },
+  {
+   "name": "PARA TABLE SOCCER CUP 2027",
+   "addr": "CHANDIGARH SPINAL REHAB, Chandigarh, India",
+   "city": "Chandigarh",
+   "date": "12 - 13 Mar 2027",
+   "url": "https://app.tablesoccer.org/p/6389G7",
+   "table": "Other",
+   "category": "ITSF 250",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 30.7333148,
+   "lon": 76.7794179,
+   "approx": false,
+   "start": "2027-03-12",
+   "end": "2027-03-13"
   },
   {
    "name": "Wisconsin State Championship",
