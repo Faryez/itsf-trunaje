@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T14:23:57Z",
+ "updated": "2026-12-11T15:00:02Z",
  "logos": {
   "other": "data/logos/other.png",
   "leonhart": "data/logos/leonhart.png",
@@ -13,17 +13,17 @@
    "ITSF": {
     "ok": true,
     "count": 36,
-    "updated": "2026-12-10T14:23:22Z"
+    "updated": "2026-12-11T14:59:30Z"
    },
    "World Foosball Tour": {
     "ok": true,
     "count": 7,
-    "updated": "2026-12-10T14:23:27Z"
+    "updated": "2026-12-11T14:59:34Z"
    },
    "P4P": {
     "ok": true,
     "count": 4,
-    "updated": "2026-12-10T14:23:55Z"
+    "updated": "2026-12-11T15:00:02Z"
    }
   }
  },
@@ -663,7 +663,7 @@
    "city": "Ełk",
    "date": "9 - 11 Jul 2027",
    "url": "https://app.tablesoccer.org/p/ZXRM2Z",
-   "table": "Leonhart",
+   "table": "Garlando",
    "category": "ITSF 250",
    "sources": [
     "ITSF"
