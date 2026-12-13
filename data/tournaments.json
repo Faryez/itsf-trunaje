@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T14:45:54Z",
+ "updated": "2026-12-13T13:19:54Z",
  "logos": {
   "other": "data/logos/other.png",
   "leonhart": "data/logos/leonhart.png",
@@ -13,38 +13,21 @@
    "ITSF": {
     "ok": true,
     "count": 36,
-    "updated": "2026-12-12T14:45:24Z"
+    "updated": "2026-12-13T13:19:26Z"
    },
    "World Foosball Tour": {
     "ok": true,
     "count": 7,
-    "updated": "2026-12-12T14:45:28Z"
+    "updated": "2026-12-13T13:19:30Z"
    },
    "P4P": {
     "ok": true,
     "count": 4,
-    "updated": "2026-12-12T14:45:54Z"
+    "updated": "2026-12-13T13:19:54Z"
    }
   }
  },
  "tournaments": [
-  {
-   "name": "NAIROBI OPEN 2026",
-   "addr": "Kamunde Road, Nairobi, Nairobi County, Kenya",
-   "city": "Nairobi",
-   "date": "5 Dec 2026",
-   "url": "https://app.tablesoccer.org/p/7DOBYZ",
-   "table": "Other",
-   "category": "ITSF 250",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": -1.2566229,
-   "lon": 36.8802269,
-   "approx": false,
-   "start": "2026-12-05",
-   "end": "2026-12-05"
-  },
   {
    "name": "Nepal Open",
    "addr": "Swayambhu Circle Road, 44600, Kathmandu, Bagmati Province, Nepal",
