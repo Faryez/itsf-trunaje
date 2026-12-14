@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T13:19:54Z",
+ "updated": "2026-12-14T13:58:10Z",
  "logos": {
   "other": "data/logos/other.png",
   "leonhart": "data/logos/leonhart.png",
@@ -12,18 +12,18 @@
   "sources": {
    "ITSF": {
     "ok": true,
-    "count": 36,
-    "updated": "2026-12-13T13:19:26Z"
+    "count": 35,
+    "updated": "2026-12-14T13:57:43Z"
    },
    "World Foosball Tour": {
     "ok": true,
     "count": 7,
-    "updated": "2026-12-13T13:19:30Z"
+    "updated": "2026-12-14T13:57:46Z"
    },
    "P4P": {
     "ok": true,
     "count": 4,
-    "updated": "2026-12-13T13:19:54Z"
+    "updated": "2026-12-14T13:58:10Z"
    }
   }
  },
@@ -41,23 +41,6 @@
    ],
    "lat": 27.7173449,
    "lon": 85.2854413,
-   "approx": false,
-   "start": "2026-12-11",
-   "end": "2026-12-13"
-  },
-  {
-   "name": "XI Mistrzostwa Krakowa w Futbolu Stołowym 2026",
-   "addr": "Osiedle Zielone 9, 31-968, Kraków, Województwo małopolskie, Poland",
-   "city": "Kraków",
-   "date": "11 - 13 Dec 2026",
-   "url": "https://app.tablesoccer.org/p/6AKR2Z",
-   "table": "Leonhart",
-   "category": "ITSF 250",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 50.0799151,
-   "lon": 20.0440105,
    "approx": false,
    "start": "2026-12-11",
    "end": "2026-12-13"
