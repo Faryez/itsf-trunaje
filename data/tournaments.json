@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T13:58:10Z",
+ "updated": "2026-12-15T19:31:53Z",
  "logos": {
   "other": "data/logos/other.png",
   "leonhart": "data/logos/leonhart.png",
@@ -12,18 +12,18 @@
   "sources": {
    "ITSF": {
     "ok": true,
-    "count": 35,
-    "updated": "2026-12-14T13:57:43Z"
+    "count": 34,
+    "updated": "2026-12-15T19:31:21Z"
    },
    "World Foosball Tour": {
     "ok": true,
     "count": 7,
-    "updated": "2026-12-14T13:57:46Z"
+    "updated": "2026-12-15T19:31:26Z"
    },
    "P4P": {
     "ok": true,
     "count": 4,
-    "updated": "2026-12-14T13:58:10Z"
+    "updated": "2026-12-15T19:31:53Z"
    }
   }
  },
@@ -690,23 +690,6 @@
    "approx": false,
    "start": "2027-09-15",
    "end": "2027-09-19"
-  },
-  {
-   "name": "Leonhart Burgenland Master 2027",
-   "addr": "Schulstraße 3, 2421, Kittsee, Burgenland, Austria",
-   "city": "Kittsee",
-   "date": "24 - 26 Sep 2027",
-   "url": "https://app.tablesoccer.org/p/7NBRY7",
-   "table": "Leonhart",
-   "category": "ITSF 500",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 48.0959043,
-   "lon": 17.0603318,
-   "approx": false,
-   "start": "2027-09-24",
-   "end": "2027-09-26"
   },
   {
    "name": "Swiss Open",
