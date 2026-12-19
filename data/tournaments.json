@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T05:13:32Z",
+ "updated": "2026-12-19T05:02:32Z",
  "logos": {
   "other": "data/logos/other.png",
   "leonhart": "data/logos/leonhart.png",
@@ -12,18 +12,18 @@
   "sources": {
    "ITSF": {
     "ok": true,
-    "count": 34,
-    "updated": "2026-12-18T05:13:01Z"
+    "count": 35,
+    "updated": "2026-12-19T05:01:59Z"
    },
    "World Foosball Tour": {
     "ok": true,
     "count": 7,
-    "updated": "2026-12-18T05:13:04Z"
+    "updated": "2026-12-19T05:02:03Z"
    },
    "P4P": {
     "ok": true,
     "count": 4,
-    "updated": "2026-12-18T05:13:32Z"
+    "updated": "2026-12-19T05:02:31Z"
    }
   }
  },
@@ -282,6 +282,23 @@
    "approx": false,
    "start": "2027-02-13",
    "end": "2027-02-14"
+  },
+  {
+   "name": "Hungarian Leonhart Open 2027 - ITSF WT 500",
+   "addr": "Szentkirályi Út 5, 6065, Lakitelek, Bács-Kiskun, Hungary",
+   "city": "Lakitelek",
+   "date": "19 - 20 Feb 2027",
+   "url": "https://app.tablesoccer.org/p/6A8G36",
+   "table": "Leonhart",
+   "category": "ITSF 500",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 46.893699,
+   "lon": 19.964567,
+   "approx": false,
+   "start": "2027-02-19",
+   "end": "2027-02-20"
   },
   {
    "name": "Mistrzostwa Polski Leonhart / Polish Leonhart Championships 2027",
