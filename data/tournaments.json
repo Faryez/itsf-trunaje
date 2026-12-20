@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T05:02:32Z",
+ "updated": "2026-12-20T04:54:40Z",
  "logos": {
   "other": "data/logos/other.png",
   "leonhart": "data/logos/leonhart.png",
@@ -13,17 +13,17 @@
    "ITSF": {
     "ok": true,
     "count": 35,
-    "updated": "2026-12-19T05:01:59Z"
+    "updated": "2026-12-20T04:54:05Z"
    },
    "World Foosball Tour": {
     "ok": true,
     "count": 7,
-    "updated": "2026-12-19T05:02:03Z"
+    "updated": "2026-12-20T04:54:09Z"
    },
    "P4P": {
     "ok": true,
     "count": 4,
-    "updated": "2026-12-19T05:02:31Z"
+    "updated": "2026-12-20T04:54:40Z"
    }
   }
  },
