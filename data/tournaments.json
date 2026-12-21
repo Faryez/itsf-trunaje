@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T04:54:40Z",
+ "updated": "2026-12-21T05:29:07Z",
  "logos": {
   "other": "data/logos/other.png",
   "leonhart": "data/logos/leonhart.png",
@@ -12,56 +12,22 @@
   "sources": {
    "ITSF": {
     "ok": true,
-    "count": 35,
-    "updated": "2026-12-20T04:54:05Z"
+    "count": 34,
+    "updated": "2026-12-21T05:28:35Z"
    },
    "World Foosball Tour": {
     "ok": true,
     "count": 7,
-    "updated": "2026-12-20T04:54:09Z"
+    "updated": "2026-12-21T05:28:38Z"
    },
    "P4P": {
     "ok": true,
     "count": 4,
-    "updated": "2026-12-20T04:54:40Z"
+    "updated": "2026-12-21T05:29:07Z"
    }
   }
  },
  "tournaments": [
-  {
-   "name": "Nepal Open",
-   "addr": "Swayambhu Circle Road, 44600, Kathmandu, Bagmati Province, Nepal",
-   "city": "काठमाडौँ महानगरपालिका",
-   "date": "11 - 13 Dec 2026",
-   "url": "https://app.tablesoccer.org/p/7DYWJ7",
-   "table": "Other",
-   "category": "ITSF 250",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 27.7173449,
-   "lon": 85.2854413,
-   "approx": false,
-   "start": "2026-12-11",
-   "end": "2026-12-13"
-  },
-  {
-   "name": "PTSF National Cup 26",
-   "addr": "Rua São Domingos 205, 1675-253, Pontinha, Lisboa, Portugal",
-   "city": "Odivelas",
-   "date": "19 - 20 Dec 2026",
-   "url": "https://app.tablesoccer.org/p/Z8NRQ7",
-   "table": "Other",
-   "category": "ITSF 250",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 38.7889767,
-   "lon": -9.2223739,
-   "approx": false,
-   "start": "2026-12-19",
-   "end": "2026-12-20"
-  },
   {
    "name": "ITSF 250 Youth Hildesheim",
    "addr": "Schirrmannweg 4, 31139, Hildesheim, Lower Saxony, Germany",
