@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T05:54:51Z",
+ "updated": "2026-12-24T05:58:49Z",
  "logos": {
   "other": "data/logos/other.png",
   "leonhart": "data/logos/leonhart.png",
@@ -12,18 +12,18 @@
   "sources": {
    "ITSF": {
     "ok": true,
-    "count": 34,
-    "updated": "2026-12-23T05:54:22Z"
+    "count": 35,
+    "updated": "2026-12-24T05:58:15Z"
    },
    "World Foosball Tour": {
     "ok": true,
     "count": 7,
-    "updated": "2026-12-23T05:54:26Z"
+    "updated": "2026-12-24T05:58:19Z"
    },
    "P4P": {
     "ok": true,
     "count": 4,
-    "updated": "2026-12-23T05:54:51Z"
+    "updated": "2026-12-24T05:58:48Z"
    }
   }
  },
@@ -554,6 +554,23 @@
    "approx": false,
    "start": "2027-04-24",
    "end": "2027-04-25"
+  },
+  {
+   "name": "4. Graz Open",
+   "addr": "Kadettengasse 21a, 8041, Graz, Styria, Austria",
+   "city": "Graz",
+   "date": "7 - 9 May 2027",
+   "url": "https://app.tablesoccer.org/p/ZM9RL7",
+   "table": "Leonhart",
+   "category": "ITSF 500",
+   "sources": [
+    "ITSF"
+   ],
+   "lat": 47.03785,
+   "lon": 15.458384,
+   "approx": false,
+   "start": "2027-05-07",
+   "end": "2027-05-09"
   },
   {
    "name": "Polish Rosengart Championships Foosland Masters 2027",
