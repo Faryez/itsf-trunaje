@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T06:44:35Z",
+ "updated": "2027-01-02T06:00:40Z",
  "logos": {
   "leonhart": "data/logos/leonhart.png",
   "rosengart": "data/logos/rosengart.png",
@@ -12,39 +12,22 @@
   "sources": {
    "ITSF": {
     "ok": true,
-    "count": 32,
-    "updated": "2027-01-01T06:44:03Z"
+    "count": 31,
+    "updated": "2027-01-02T06:00:11Z"
    },
    "World Foosball Tour": {
     "ok": true,
     "count": 7,
-    "updated": "2027-01-01T06:44:07Z"
+    "updated": "2027-01-02T06:00:15Z"
    },
    "P4P": {
     "ok": true,
     "count": 4,
-    "updated": "2027-01-01T06:44:35Z"
+    "updated": "2027-01-02T06:00:40Z"
    }
   }
  },
  "tournaments": [
-  {
-   "name": "ITSF 250 Youth Hildesheim",
-   "addr": "Schirrmannweg 4, 31139, Hildesheim, Lower Saxony, Germany",
-   "city": "Hildesheim",
-   "date": "1 Jan 2027",
-   "url": "https://app.tablesoccer.org/p/ZM9OL7",
-   "table": "Leonhart",
-   "category": "ITSF 250",
-   "sources": [
-    "ITSF"
-   ],
-   "lat": 52.145927,
-   "lon": 9.909548,
-   "approx": false,
-   "start": "2027-01-01",
-   "end": "2027-01-01"
-  },
   {
    "name": "5. Pielachtal Leonhart Masters",
    "addr": "Schulgasse 8, 3204, Kirchberg an der Pielach, Lower Austria, Austria",
